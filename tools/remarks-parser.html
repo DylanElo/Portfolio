@@ -20,25 +20,25 @@
   </script>
   <link rel="stylesheet" href="../src/style.css">
   <style>
-    .tool-hero { padding: 8.5rem 0 2.75rem; }
-    .tool-shell { width: min(1140px, 92%); margin: 0 auto; }
-    .tool-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.04em; margin-bottom: 1rem; }
-    .tool-lead { max-width: 780px; color: var(--muted); font-size: 1.05rem; }
-    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .85rem; margin: 1.75rem 0; }
+    .tool-hero { padding: 6.5rem 0 2rem; }
+    .tool-shell { width: min(1120px, 92%); margin: 0 auto; }
+    .tool-hero h1 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); line-height: 1.1; letter-spacing: -.035em; margin-bottom: .85rem; }
+    .tool-lead { max-width: 68ch; color: var(--body-copy); font-size: 1rem; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .85rem; margin: 1.5rem 0; }
     .kpi-card { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 1rem 1.15rem; box-shadow: var(--shadow); }
-    .kpi-card .label { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+    .kpi-card .label { font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
     .kpi-card .val { font-size: 1.35rem; font-weight: 800; margin-top: .25rem; letter-spacing: -.02em; }
-    .tool-panel { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow); margin-bottom: 1.5rem; }
+    .tool-panel { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow); margin-bottom: 1.35rem; }
     .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.15rem; }
     .filter-group { display: flex; flex-wrap: wrap; gap: .45rem; }
     .filter-group .btn { padding: .48rem .85rem; font-size: .82rem; }
-    .checkbox-label { display: inline-flex; align-items: center; gap: .5rem; font-size: .88rem; color: var(--muted); cursor: pointer; font-weight: 500; }
+    .checkbox-label { display: inline-flex; align-items: center; gap: .5rem; font-size: .88rem; color: var(--body-copy); cursor: pointer; font-weight: 500; }
     .data-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
     .data-table th, .data-table td { border-bottom: 1px solid var(--outline); padding: .75rem .65rem; text-align: left; vertical-align: top; }
-    .data-table th { font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--panel-raised); }
+    .data-table th { font-family: var(--font-mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--panel-raised); }
     .table-wrap { overflow-x: auto; }
     .form-grid { display: grid; grid-template-columns: 180px 220px 1fr auto; gap: .75rem; align-items: end; }
-    .field label { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); margin-bottom: .3rem; }
+    .field label { display: block; font-size: .78rem; font-weight: 600; color: var(--body-copy); margin-bottom: .3rem; }
     .field input { width: 100%; padding: .6rem .75rem; border-radius: var(--radius-md); border: 1px solid var(--outline-strong); background: var(--bg); color: var(--text); font-family: var(--font-main); font-size: .88rem; }
     @media (max-width: 860px) { .form-grid { grid-template-columns: 1fr; } }
   </style>
@@ -50,7 +50,7 @@
       <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
       <ul class="nav-links">
         <li><a href="../case-studies/index.html">Case studies</a></li>
-        <li><a href="../index.html#tooling">Clean-room tools</a></li>
+        <li><a href="../index.html#tooling">Interactive tools</a></li>
         <li><a href="../index.html#resume">Experience</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
         <li><button class="theme-toggle" aria-label="Toggle light/dark theme">Dark</button></li>
@@ -60,7 +60,8 @@
 
   <main>
     <section class="tool-hero">
-      <div class="tool-shell fade-in">
+      <div class="tool-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a> / <a href="../index.html#tooling">Interactive tools</a> / <span>Remarks Parser</span></nav>
         <p class="eyebrow">Clean-room sandbox 01 · Operational data scoping</p>
         <h1>Unstructured ERP Remarks Parser &amp; Confidence Scorer</h1>
         <p class="tool-lead">When an upstream partner requires a structured transport catalog with journey types and departure windows that legacy ERP tables do not store natively, free-text consultant remarks can bridge the gap—if non-FIT noise is filtered out and every extracted value carries an explicit confidence tier. All rows below are 100% synthetic.</p>

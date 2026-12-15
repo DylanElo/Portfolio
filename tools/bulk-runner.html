@@ -20,22 +20,22 @@
   </script>
   <link rel="stylesheet" href="../src/style.css">
   <style>
-    .tool-hero { padding: 8.5rem 0 2.5rem; }
-    .tool-shell { width: min(1140px, 92%); margin: 0 auto; }
-    .tool-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.04em; margin-bottom: 1rem; }
-    .tool-lead { max-width: 800px; color: var(--muted); font-size: 1.05rem; }
-    .stage-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: .65rem; margin: 1.75rem 0; }
+    .tool-hero { padding: 6.5rem 0 2rem; }
+    .tool-shell { width: min(1120px, 92%); margin: 0 auto; }
+    .tool-hero h1 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); line-height: 1.1; letter-spacing: -.035em; margin-bottom: .85rem; }
+    .tool-lead { max-width: 68ch; color: var(--body-copy); font-size: 1rem; }
+    .stage-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: .65rem; margin: 1.5rem 0; }
     .stage-card { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: .95rem; }
-    .stage-card span { display: block; color: var(--primary); font-size: .72rem; font-weight: 800; letter-spacing: .07em; margin-bottom: .25rem; }
+    .stage-card span { font-family: var(--font-mono); display: block; color: var(--primary); font-size: .72rem; font-weight: 700; letter-spacing: .06em; margin-bottom: .25rem; }
     .stage-card strong { font-size: .9rem; }
-    .tool-panel { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow); margin-bottom: 1.5rem; }
+    .tool-panel { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow); margin-bottom: 1.35rem; }
     .controls-grid { display: grid; grid-template-columns: repeat(3, minmax(170px, 1fr)) auto; gap: .85rem; align-items: end; }
     .controls-grid .btn-row { flex-wrap: nowrap; }
-    .field label { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); margin-bottom: .3rem; }
+    .field label { display: block; font-size: .78rem; font-weight: 600; color: var(--body-copy); margin-bottom: .3rem; }
     .field select, .field input { width: 100%; padding: .6rem .75rem; border-radius: var(--radius-md); border: 1px solid var(--outline-strong); background: var(--bg); color: var(--text); font-family: var(--font-main); font-size: .88rem; }
     .data-table { width: 100%; border-collapse: collapse; font-size: .87rem; }
     .data-table th, .data-table td { border-bottom: 1px solid var(--outline); padding: .7rem .6rem; text-align: left; vertical-align: middle; }
-    .data-table th { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--panel-raised); }
+    .data-table th { font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--panel-raised); }
     .table-wrap { overflow-x: auto; }
     .verify-banner { display: none; background: var(--panel-raised); border: 1px solid var(--outline-strong); border-radius: var(--radius-md); padding: .95rem 1.15rem; margin-bottom: 1.25rem; font-size: .92rem; }
     .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
@@ -50,7 +50,7 @@
       <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
       <ul class="nav-links">
         <li><a href="../case-studies/index.html">Case studies</a></li>
-        <li><a href="../index.html#tooling">Clean-room tools</a></li>
+        <li><a href="../index.html#tooling">Interactive tools</a></li>
         <li><a href="../index.html#resume">Experience</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
         <li><button class="theme-toggle" aria-label="Toggle light/dark theme">Dark</button></li>
@@ -60,7 +60,8 @@
 
   <main>
     <section class="tool-hero">
-      <div class="tool-shell fade-in">
+      <div class="tool-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a> / <a href="../index.html#tooling">Interactive tools</a> / <span>Bulk Runner</span></nav>
         <p class="eyebrow">Clean-room sandbox 02 · Production-safe bulk tooling</p>
         <h1>Guarded Bulk Rate &amp; Stop-Sell Runner</h1>
         <p class="tool-lead">Raw bulk data-entry tools break production when seasonal date ranges collide or partial updates fail silently. This clean-room browser simulator demonstrates the five-stage safety pattern I engineered for multi-season rate updates, flat-rate discounts, and supplier-level Stop Sell controls—using 100% synthetic catalog data.</p>

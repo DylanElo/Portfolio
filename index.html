@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dylan Elo — Technical Implementation & Integrations Engineer in Tokyo. Hotel XML/API integrations, operational data scoping, production-safe bulk automation, and EN · FR · JP vendor delivery.">
+  <meta name="description" content="Dylan Elo — Technical Implementation & Integrations Engineer in Tokyo. Hotel XML/API integrations, operational data scoping, guarded bulk tooling, and EN · FR · JP delivery.">
   <meta property="og:title" content="Dylan Elo | Technical Implementation & Integrations Engineer">
-  <meta property="og:description" content="Systems & XML/API integrations, operational data scoping, guarded bulk tooling, and bilingual EN/JP vendor delivery.">
+  <meta property="og:description" content="OTA SOAP/XML debugging, multi-hop timeout governance, data-driven scoping, and production-safe automation in EN · FR · JP.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dylanelo.github.io/Portfolio/">
   <meta property="og:image" content="./og-image.png">
@@ -28,9 +28,9 @@
       <a href="#home" class="logo">Dylan<span>.</span></a>
       <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
       <ul class="nav-links">
-        <li><a href="#about">Capabilities</a></li>
         <li><a href="#projects">Case studies</a></li>
-        <li><a href="#tooling">Clean-room tools</a></li>
+        <li><a href="#tooling">Interactive tools</a></li>
+        <li><a href="#about">Capabilities</a></li>
         <li><a href="#resume">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><button class="theme-toggle" aria-label="Toggle light/dark theme">Dark</button></li>
@@ -39,66 +39,138 @@
   </header>
 
   <main>
+    <!-- Act 1: Hero + Proof Strip -->
     <section id="home" class="hero">
-      <div class="container hero-grid fade-in">
+      <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Technical Implementation &amp; Integrations Engineer</p>
-          <h1>I connect travel platforms, XML/API workflows, and operations <span class="accent">without breaking production.</span></h1>
-          <p>I’m Dylan Elo, an implementation and integrations engineer based in Tokyo. I debug B2B SOAP/XML and API booking chains, turn messy operational data into reliable product scopes, build guarded automation tools, and bridge English, French, and Japanese engineering teams from UAT to go-live.</p>
+          <p class="eyebrow">Technical Implementation &amp; Integrations Engineer · Tokyo</p>
+          <h1>Connecting travel platforms, XML/API workflows, and operations <span class="accent">safely.</span></h1>
+          <p>I debug multi-hop SOAP/XML and API booking chains, turn unstructured ERP data into clean product scopes, build guarded bulk tooling, and align English, French, and Japanese engineering teams through UAT and go-live.</p>
           <div class="btn-row">
-            <a href="#projects" class="btn btn-primary">Explore case studies</a>
-            <a href="#tooling" class="btn btn-ghost">Try clean-room tools</a>
+            <a href="#projects" class="btn btn-primary">Featured case studies</a>
+            <a href="#tooling" class="btn btn-ghost">Try interactive tools</a>
           </div>
         </div>
 
-        <div class="hero-card">
-          <span class="hero-pill">Tokyo · Open to international relocation</span>
-          <p>Built for roles spanning Technical Implementation Engineer, Integrations Engineer, Solutions Consultant, and Technical Account Manager across travel &amp; SaaS platforms.</p>
+        <aside class="hero-card" aria-label="Engineering focus summary">
+          <span class="hero-pill">Open to global relocation &amp; remote roles</span>
+          <p>Targeting <strong>Integration Engineer</strong>, <strong>Technical Implementation Engineer</strong>, and <strong>Solutions Consultant</strong> roles.</p>
           <div class="hero-highlight">
-            <div class="stat"><div class="label">Protocols</div><div class="value">XML · REST API</div></div>
+            <div class="stat"><div class="label">Protocols</div><div class="value">OTA XML · API</div></div>
             <div class="stat"><div class="label">Tooling</div><div class="value">Safe Automation</div></div>
             <div class="stat"><div class="label">Delivery</div><div class="value">EN · FR · JP</div></div>
           </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Act 2A: 2-Column Case Studies Grid -->
+    <section id="projects" style="border-top: 1px solid var(--outline);">
+      <div class="container">
+        <p class="section-header">01 / Integration &amp; Implementation Case Studies</p>
+        <h2 class="section-title">Production problems solved without exposing partner data</h2>
+        <p class="section-subtitle">Sanitized deep dives translated into public travel-tech standards (OTA XML, generic booking chains). <a href="case-studies/index.html" class="inline-link">Open Case Studies Hub →</a></p>
+
+        <div class="project-list">
+          <article class="project-item">
+            <div class="project-meta"><span class="project-category">Protocol &amp; UAT</span><span class="project-tag">OTA SOAP/XML</span></div>
+            <h3>Per-person occupancy &amp; meal-code XML expansion</h3>
+            <p class="desc"><strong>Problem:</strong> Multi-room Pre-Book requests failed when moving from flat room pricing to adult/child/infant tiers.</p>
+            <p class="card-outcome"><strong>Outcome:</strong> Isolated <code>AgeQualifyingCode</code> &amp; meal-tag mismatches and gated release on bilateral EN/JP UAT logs.</p>
+            <div class="tech-list"><span>OTA XML</span><span>Pre-Book</span><span>EN/JP UAT</span></div>
+            <div class="btn-row"><a href="case-studies/per-person-xml-pricing.html" class="btn btn-primary">Read case study</a></div>
+          </article>
+
+          <article class="project-item">
+            <div class="project-meta"><span class="project-category">Troubleshooting</span><span class="project-tag">502 / SSL Timeouts</span></div>
+            <h3>Ambiguous timeouts &amp; state drift across booking chains</h3>
+            <p class="desc"><strong>Problem:</strong> Mid-flight 502/SSL timeouts left local ERPs pending while downstream PMS confirmed rooms.</p>
+            <p class="card-outcome"><strong>Outcome:</strong> Cut circular escalations to single-ticket log packages and added UI flags + a non-retry SOP.</p>
+            <div class="tech-list"><span>Log correlation</span><span>Idempotency</span><span>UI guardrails</span></div>
+            <div class="btn-row"><a href="case-studies/connectivity-troubleshooting.html" class="btn btn-primary">Read case study</a></div>
+          </article>
+
+          <article class="project-item">
+            <div class="project-meta"><span class="project-category">Onboarding</span><span class="project-tag">Catalog Mapping</span></div>
+            <h3>Consolidating hotel inventory into a live booking flow</h3>
+            <p class="desc"><strong>Problem:</strong> Bloated external room and meal-plan combinations created duplicate, unsellable internal products.</p>
+            <p class="card-outcome"><strong>Outcome:</strong> Rationalized ~35 published combinations into 6 sellable room concepts with full UAT sign-off.</p>
+            <div class="tech-list"><span>Room mapping</span><span>Pricing parity</span><span>UAT</span></div>
+            <div class="btn-row"><a href="case-studies/hotel-connectivity-onboarding.html" class="btn btn-primary">Read case study</a></div>
+          </article>
+
+          <article class="project-item">
+            <div class="project-meta"><span class="project-category">Rollout Governance</span><span class="project-tag">5+ Properties</span></div>
+            <h3>Standardizing connectivity across a multi-property group</h3>
+            <p class="desc"><strong>Problem:</strong> Brand-level hotels shared a stack but differed in facility codes, rate plans, and launch readiness.</p>
+            <p class="card-outcome"><strong>Outcome:</strong> Governed a 5+ property rollout with separated partner/internal gates before go-live.</p>
+            <div class="tech-list"><span>Readiness matrix</span><span>Dependencies</span><span>QA</span></div>
+            <div class="btn-row"><a href="case-studies/multi-property-rollout.html" class="btn btn-primary">Read case study</a></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="about" class="fade-in">
+    <!-- Act 2B: Clean-Room Interactive Sandboxes -->
+    <section id="tooling" style="border-top: 1px solid var(--outline);">
       <div class="container">
-        <p class="section-header">Capabilities</p>
-        <h2 class="section-title">Hands-on systems debugging. Commercial scoping discipline.</h2>
-        <p class="section-subtitle">My work sits at the boundary where external APIs, legacy ERP rules, and real operational teams collide. I focus on isolating root causes quickly and preventing recurring production errors.</p>
+        <p class="section-header">02 / Clean-Room Engineering Demos</p>
+        <h2 class="section-title">Interactive tooling built on 100% synthetic data</h2>
+        <p class="section-subtitle">Zero internal code or proprietary schemas. Test the exact scoping and automation safety patterns directly in your browser.</p>
 
         <div class="split-grid">
+          <article class="project-item">
+            <div class="project-meta"><span class="project-category">Data Scoping</span><span class="project-tag">Synthetic CSV/JSON</span></div>
+            <h3>Unstructured ERP Remarks Parser &amp; Confidence Scorer</h3>
+            <p class="desc">Parses free-text transport remarks into normalized journey types and departure windows, filters non-FIT group/ops noise, and scores statistical confidence tiers.</p>
+            <div class="tech-list"><span>Regex pipeline</span><span>Noise filter</span><span>Confidence tiers</span><span>CSV export</span></div>
+            <div class="btn-row"><a href="tools/remarks-parser.html" class="btn btn-primary">Launch Remarks Parser →</a></div>
+          </article>
+
+          <article class="project-item">
+            <div class="project-meta"><span class="project-category">Safe Automation</span><span class="project-tag">Browser Sandbox</span></div>
+            <h3>Guarded Bulk Rate &amp; Stop-Sell Runner</h3>
+            <p class="desc">Demonstrates <strong>Preview → Diff → Execute → Verify → Guarded Undo</strong> on a mock seasonal rate catalog, including simulated stale-write fault detection.</p>
+            <div class="tech-list"><span>Mandatory diff</span><span>Read-back verify</span><span>Guarded undo</span><span>Audit log</span></div>
+            <div class="btn-row"><a href="tools/bulk-runner.html" class="btn btn-primary">Launch Bulk Runner →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Act 3A: Capabilities -->
+    <section id="about">
+      <div class="container">
+        <p class="section-header">03 / Capabilities</p>
+        <h2 class="section-title">Technical depth paired with operational clarity</h2>
+
+        <div class="split-grid" style="margin-top: 1.5rem;">
           <div class="card">
             <h3>Systems &amp; XML/API Integrations</h3>
             <ul class="about-list">
-              <li>Diagnose multi-hop booking flows across ERP, external adaptors, channel managers, and hotel PMS layers</li>
-              <li>Validate SOAP/OTA XML occupancy, meal-code, and Pre-Book payloads with bilateral EN/JP vendor UAT</li>
-              <li>Mitigate 502/SSL timeout ambiguity using queue correlation and non-retry operational guardrails</li>
-              <li>Consolidate bloated partner room/plan inventories into clean, sellable product structures</li>
+              <li>Trace multi-hop booking failures across ERP, adaptors, channel managers, and PMS</li>
+              <li>Debug SOAP/OTA XML occupancy, meal-code, and Pre-Book schema regressions</li>
+              <li>Eliminate blind retries during 502/SSL timeouts using queue correlation and SOP guardrails</li>
             </ul>
           </div>
 
           <div class="card">
-            <h3>Operational Data &amp; Guarded Tooling</h3>
+            <h3>Data Scoping, Tooling &amp; EN·FR·JP Delivery</h3>
             <ul class="about-list">
-              <li>Extract structured catalogs and confidence tiers from unstructured free-text ERP remarks</li>
-              <li>Build production-safe browser automation featuring diff previews, post-update verification, and guarded undo</li>
-              <li>Design multi-property rollout matrices separating external partner readiness from internal setup</li>
-              <li>Communicate fluently across English, French, and Japanese technical and commercial teams</li>
+              <li>Extract structured partner catalogs and confidence tiers from legacy ERP remarks</li>
+              <li>Build guarded browser automation with diff previews, verification, and rollback</li>
+              <li>Coordinate hotels and engineering vendors across English, French, and Japanese</li>
             </ul>
           </div>
         </div>
 
-        <div class="skills" style="margin-top:1.5rem">
+        <div class="skills" style="margin-top:1.35rem">
           <span class="skill-chip">SOAP / OTA XML</span>
-          <span class="skill-chip">REST API Support</span>
-          <span class="skill-chip">Systems Mapping</span>
+          <span class="skill-chip">REST APIs</span>
           <span class="skill-chip">Bilateral UAT</span>
-          <span class="skill-chip">Timeout &amp; State-Drift Triage</span>
+          <span class="skill-chip">Log Correlation</span>
           <span class="skill-chip">Bulk Tooling UX</span>
-          <span class="skill-chip">Data Scoping &amp; Regex</span>
+          <span class="skill-chip">Regex &amp; Scoping</span>
           <span class="skill-chip">SQL</span>
           <span class="skill-chip">Python</span>
           <span class="skill-chip">JavaScript</span>
@@ -108,81 +180,13 @@
       </div>
     </section>
 
-    <section id="projects" class="fade-in">
+    <!-- Act 3B: Compact Experience & Education -->
+    <section id="resume" style="background: var(--bg); border-top: none; border-bottom: 1px solid var(--outline);">
       <div class="container">
-        <p class="section-header">Integration &amp; implementation case studies</p>
-        <h2 class="section-title">Four NDA-safe deep dives from production delivery</h2>
-        <p class="section-subtitle">Partner names, vendor contacts, internal schemas, and commercial volumes are strictly omitted. Each study translates the underlying engineering and integration problem into public travel-tech standards. <a href="case-studies/index.html" class="inline-link">View all 4 in the Case Studies Hub →</a></p>
+        <p class="section-header">04 / Experience &amp; Education</p>
+        <h2 class="section-title">Progression from API support to integration delivery</h2>
 
-        <div class="project-list">
-          <article class="project-item">
-            <div class="project-meta"><span class="project-category">Protocol &amp; UAT</span><span class="project-tag">OTA SOAP/XML</span><span class="project-tag">EN · JP vendor bridge</span></div>
-            <h3>Extending a B2B hotel XML integration to per-person occupancy &amp; meal codes</h3>
-            <p class="desc">Acted as the technical bridge between English-speaking platform engineers and Japanese channel-manager engineers—isolating multi-room Pre-Book XML failures around <code>AgeQualifyingCode</code> (adult/child/infant splits), aligning meal-plan attributes, and gating production release on bilateral UAT log sign-off.</p>
-            <div class="tech-list"><span>OTA XML</span><span>AgeQualifyingCode</span><span>Pre-Book debugging</span><span>Bilateral UAT</span></div>
-            <div class="btn-row"><a href="case-studies/per-person-xml-pricing.html" class="btn btn-primary" data-case-study-link="per-person-xml-pricing">Read full case study</a></div>
-          </article>
-
-          <article class="project-item">
-            <div class="project-meta"><span class="project-category">Production troubleshooting</span><span class="project-tag">Timeout governance</span><span class="project-tag">Single-ticket escalations</span></div>
-            <h3>Mitigating ambiguous timeout states &amp; state drift across booking chains</h3>
-            <p class="desc">Diagnosed intermittent 502 / SSL timeouts and conflicting connection states across a 5-hop hotel booking chain. Paired correlation-ID log packages with product-level connectivity flags, dispatch template indicators, and a non-retry SOP to prevent duplicate bookings.</p>
-            <div class="tech-list"><span>502 / SSL timeouts</span><span>Log correlation</span><span>UI guardrails</span><span>Non-retry SOP</span></div>
-            <div class="btn-row"><a href="case-studies/connectivity-troubleshooting.html" class="btn btn-primary" data-case-study-link="connectivity-troubleshooting">Read full case study</a></div>
-          </article>
-
-          <article class="project-item">
-            <div class="project-meta"><span class="project-category">End-to-end implementation</span><span class="project-tag">~35 combos → 6 concepts</span></div>
-            <h3>From hotel inventory to live booking flow</h3>
-            <p class="desc">Audited ~35 hotel-published room and meal-plan combinations, consolidated them into 6 sellable internal room concepts, coordinated database updates, and executed search-to-cancellation UAT prior to go-live.</p>
-            <div class="tech-list"><span>Room &amp; rate mapping</span><span>Catalog rationalization</span><span>UAT</span><span>Go-live validation</span></div>
-            <div class="btn-row"><a href="case-studies/hotel-connectivity-onboarding.html" class="btn btn-primary" data-case-study-link="hotel-connectivity-onboarding">Read full case study</a></div>
-          </article>
-
-          <article class="project-item">
-            <div class="project-meta"><span class="project-category">Scaled rollout</span><span class="project-tag">5+ property group rollout</span></div>
-            <h3>Standardizing connectivity across a multi-property hotel group</h3>
-            <p class="desc">Expanded a proven connectivity model across a 5+ property group rollout—reusing configuration templates while tracking property-specific facility codes, blockers, and independent UAT gates.</p>
-            <div class="tech-list"><span>Rollout planning</span><span>Readiness matrix</span><span>Dependency control</span><span>Cross-team delivery</span></div>
-            <div class="btn-row"><a href="case-studies/multi-property-rollout.html" class="btn btn-primary" data-case-study-link="multi-property-rollout">Read full case study</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="tooling" class="fade-in">
-      <div class="container">
-        <p class="section-header">Engineering tooling &amp; data-driven scoping</p>
-        <h2 class="section-title">Clean-room interactive sandboxes</h2>
-        <p class="section-subtitle">Interactive browser demonstrations re-engineered on 100% synthetic data to showcase safe automation design and unstructured ERP data scoping—with zero internal code or proprietary schemas.</p>
-
-        <div class="split-grid">
-          <article class="project-item">
-            <div class="project-meta"><span class="project-category">Interactive demo</span><span class="project-tag">Synthetic data pipeline</span></div>
-            <h3>Unstructured ERP Remarks Parser &amp; Confidence Scorer</h3>
-            <p class="desc">Demonstrates how messy free-text booking remarks are cleaned to derive structured transport catalogs and departure windows: filters out non-FIT group/ops noise, classifies journey types, assigns statistical confidence tiers, and exports clean JSON/CSV.</p>
-            <div class="tech-list"><span>Regex &amp; rule engine</span><span>Noise filtering</span><span>Confidence tiers</span><span>JSON / CSV export</span></div>
-            <div class="btn-row"><a href="tools/remarks-parser.html" class="btn btn-primary">Launch Remarks Parser →</a></div>
-          </article>
-
-          <article class="project-item">
-            <div class="project-meta"><span class="project-category">Interactive sandbox</span><span class="project-tag">Safety architecture</span></div>
-            <h3>Guarded Bulk Rate &amp; Stop-Sell Runner</h3>
-            <p class="desc">Demonstrates the <strong>Preview → Diff → Execute → Verify → Guarded Undo</strong> workflow on a mock seasonal rate catalog. Includes flat-rate discounts, bulk Stop Sell, simulated read-back fault detection, and revision-checked rollback.</p>
-            <div class="tech-list"><span>Mandatory diff preview</span><span>Post-update verify</span><span>Guarded undo</span><span>Audit log</span></div>
-            <div class="btn-row"><a href="tools/bulk-runner.html" class="btn btn-primary">Launch Bulk Runner →</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="resume" class="fade-in">
-      <div class="container">
-        <p class="section-header">Experience &amp; background</p>
-        <h2 class="section-title">From API incident triage to end-to-end integration ownership</h2>
-        <p class="section-subtitle">Progression across technical support, API troubleshooting, cross-border vendor UAT, and operational automation.</p>
-
-        <div class="split-grid">
+        <div class="split-grid" style="margin-top: 1.5rem;">
           <div>
             <h3 class="col-title">Experience</h3>
             <div class="timeline">
@@ -191,10 +195,9 @@
                 <h4>Technical Support &amp; Project Implementation</h4>
                 <p class="org">EXO Travel Japan (via Infosys) · Tokyo, Japan</p>
                 <ul>
-                  <li>Configure hotel connectivity and validate room, rate-plan, and service-line mappings across Tourplan and connected distribution platforms.</li>
-                  <li>Coordinate hotels, database, contracting, product, operations, and technology vendors through setup, bilateral UAT, and go-live.</li>
-                  <li>Investigate XML/API booking, occupancy pricing, timeout, and availability issues with reproducible trace packages.</li>
-                  <li>Design operational guardrails and bulk configuration tooling to reduce manual errors across seasonal updates.</li>
+                  <li>Configure hotel connectivity, XML/API mappings, and UAT across Tourplan and connected channels.</li>
+                  <li>Coordinate properties, product, database, and external vendors from scoping through go-live.</li>
+                  <li>Build operational guardrails and bulk configuration utilities to prevent seasonal data-entry errors.</li>
                 </ul>
               </div>
 
@@ -203,8 +206,7 @@
                 <h4>Customer Support — Incident Analyst</h4>
                 <p class="org">Maviance PLC · Douala, Cameroon</p>
                 <ul>
-                  <li>Analyzed recurring service incidents and shared actionable root-cause trends with product and engineering teams.</li>
-                  <li>Improved escalation quality through structured investigation, documentation, and follow-up.</li>
+                  <li>Analyzed recurring service incidents and delivered structured root-cause trends to engineering.</li>
                 </ul>
               </div>
 
@@ -213,8 +215,7 @@
                 <h4>Technical Support</h4>
                 <p class="org">Meels &amp; Beez · Douala, Cameroon</p>
                 <ul>
-                  <li>Supported API-based financial technology integrations and collaborated with engineering on incident resolution.</li>
-                  <li>Translated customer-reported issues into reproducible technical cases.</li>
+                  <li>Supported fintech API integrations and translated user defects into reproducible technical cases.</li>
                 </ul>
               </div>
 
@@ -222,36 +223,38 @@
                 <div class="date">Jan 2021 – Jul 2021</div>
                 <h4>IT Business Unit Intern</h4>
                 <p class="org">Atlantique Assurances IARDT</p>
-                <ul><li>Introduced analytical reporting workflows that helped reduce recurring operational incidents by approximately 30%.</li></ul>
+                <ul>
+                  <li>Built analytical reporting workflows that helped cut recurring operational incidents by ~30%.</li>
+                </ul>
               </div>
             </div>
           </div>
 
           <div>
-            <h3 class="col-title">Education &amp; languages</h3>
+            <h3 class="col-title">Education &amp; Languages</h3>
             <div class="timeline">
               <div class="timeline-item">
                 <div class="date">In progress</div>
                 <h4>Google Business Intelligence Professional Certificate</h4>
                 <p class="org">Google / Coursera</p>
-                <p class="timeline-desc">Data modeling, SQL/ETL workflows, and stakeholder reporting applied to implementation scoping. <a href="https://coursera.org/share/b176de8792abf0e41b227cbd00d07eab" target="_blank" rel="noopener" class="inline-link">View credential →</a></p>
+                <p class="timeline-desc">SQL, ETL, and data modeling applied to operational scoping. <a href="https://coursera.org/share/b176de8792abf0e41b227cbd00d07eab" target="_blank" rel="noopener" class="inline-link">Credential →</a></p>
               </div>
               <div class="timeline-item">
                 <div class="date">Sep 2017 – Jul 2019</div>
                 <h4>Software Engineering</h4>
                 <p class="org">ESPRIT · Tunis, Tunisia</p>
-                <p class="timeline-desc">Project-based engineering in web development, software architecture, and technical project delivery.</p>
+                <p class="timeline-desc">Web development, software architecture, and project delivery.</p>
               </div>
               <div class="timeline-item">
                 <div class="date">Sep 2016 – Jul 2017</div>
-                <h4>Bachelor's studies in Applied Mathematics</h4>
+                <h4>Applied Mathematics (Undergraduate)</h4>
                 <p class="org">Le Mans Université · Le Mans, France</p>
-                <p class="timeline-desc">Applied mathematics across finance, insurance, and quantitative problem solving.</p>
+                <p class="timeline-desc">Quantitative modeling across finance and insurance contexts.</p>
               </div>
               <div class="timeline-item">
                 <div class="date">Languages</div>
                 <h4>English · French · Japanese</h4>
-                <p class="timeline-desc">Bilingual English and French; working Japanese used daily in hotel-partner and Japanese channel-manager engineering coordination.</p>
+                <p class="timeline-desc">Bilingual English &amp; French; working Japanese used daily with hotel partners and Japanese engineering teams.</p>
               </div>
             </div>
           </div>
@@ -259,14 +262,15 @@
       </div>
     </section>
 
-    <section id="contact" class="fade-in">
+    <!-- Act 3C: Contact -->
+    <section id="contact">
       <div class="container">
         <div class="contact-card">
-          <p class="section-header">Contact</p>
-          <h2 class="section-title">Open to Integration, Implementation &amp; Solutions roles worldwide</h2>
-          <p>Based in Tokyo and open to employer-sponsored relocation or remote-first technical teams across Implementation Engineering, Integrations, Solutions Consulting, and Technical Account Management.</p>
+          <p class="section-header">05 / Contact</p>
+          <h2 class="section-title">Open to Integration &amp; Implementation roles worldwide</h2>
+          <p>Based in Tokyo and available for remote interviews, relocation sponsorship, or distributed technical teams.</p>
           <div class="btn-row">
-            <a href="mailto:dylanelo18@gmail.com" class="btn btn-primary">Contact me</a>
+            <a href="mailto:dylanelo18@gmail.com" class="btn btn-primary">Email me</a>
             <a href="mailto:dylanelo18@gmail.com?subject=CV%20Request%20%E2%80%94%20Dylan%20Elo" class="btn btn-ghost">Request PDF CV</a>
           </div>
           <div class="contact-links">

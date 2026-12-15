@@ -20,31 +20,33 @@
   </script>
   <link rel="stylesheet" href="../src/style.css">
   <style>
-    .case-hero { padding: 8.5rem 0 4rem; }
+    .case-hero { padding: 6.5rem 0 3rem; }
     .case-shell { width: min(900px, 92%); margin: 0 auto; }
-    .case-kicker { color: var(--primary); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; font-size: .78rem; margin-bottom: .85rem; }
-    .case-hero h1 { font-size: clamp(2.25rem, 4.8vw, 3.8rem); line-height: 1.04; letter-spacing: -.05em; margin-bottom: 1.25rem; }
-    .case-lead { max-width: 760px; color: var(--muted); font-size: 1.12rem; }
-    .case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 2rem; }
-    .case-meta .stat { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 1rem; }
-    .case-meta .label { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; }
-    .case-meta .value { margin-top: .3rem; font-weight: 700; }
-    .case-section { padding: 4rem 0; border-top: 1px solid var(--outline); }
-    .case-section h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.035em; margin-bottom: 1rem; }
-    .case-section p { color: var(--muted); margin-bottom: 1rem; }
-    .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-    .case-card { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.35rem; }
-    .case-card h3 { margin-bottom: .7rem; font-size: 1.05rem; }
-    .case-card p, .case-card li { color: var(--muted); font-size: .94rem; }
-    .case-card ul { padding-left: 1.1rem; display: grid; gap: .45rem; }
-    .system-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: .65rem; margin-top: 1.5rem; }
-    .system-node { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 1rem; min-height: 120px; }
-    .system-node span { display: block; color: var(--primary); font-size: .72rem; font-weight: 800; letter-spacing: .08em; margin-bottom: .45rem; }
-    .system-node strong { display: block; font-size: .92rem; margin-bottom: .35rem; }
-    .evidence { border-left: 3px solid var(--primary); padding: 1.1rem 1.25rem; background: rgba(var(--primary-rgb), .06); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 1.25rem 0; }
-    .outcome { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.6rem; margin-top: 1.5rem; }
-    .notice { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--outline); padding-top: 1rem; margin-top: 2rem; }
-    @media (max-width: 760px) { .system-flow { grid-template-columns: 1fr; } .system-node { min-height: auto; } }
+    .case-kicker { font-family: var(--font-mono); color: var(--primary); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; font-size: .76rem; margin-bottom: .75rem; }
+    .case-hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -.04em; margin-bottom: 1rem; }
+    .case-lead { max-width: 68ch; color: var(--body-copy); font-size: 1.06rem; }
+    .case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .85rem; margin-top: 1.75rem; }
+    .case-meta .stat { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: .95rem; }
+    .case-meta .label { font-family: var(--font-mono); color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+    .case-meta .value { margin-top: .25rem; font-weight: 700; font-size: .95rem; }
+    .case-section { padding: 3.25rem 0; border-top: 1px solid var(--outline); }
+    .case-section h2 { font-size: clamp(1.5rem, 2.8vw, 2.05rem); letter-spacing: -.03em; margin-bottom: .85rem; }
+    .case-section p { color: var(--body-copy); margin-bottom: .95rem; max-width: 68ch; }
+    .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.35rem; }
+    .case-card { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.3rem; }
+    .case-card h3 { margin-bottom: .6rem; font-size: 1.02rem; }
+    .case-card p, .case-card li { color: var(--body-copy); font-size: .93rem; }
+    .case-card ul { padding-left: 1.1rem; display: grid; gap: .4rem; }
+    .system-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: .65rem; margin-top: 1.35rem; }
+    .system-node { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 1rem; }
+    .system-node span { font-family: var(--font-mono); display: block; color: var(--primary); font-size: .72rem; font-weight: 700; letter-spacing: .06em; margin-bottom: .4rem; }
+    .system-node strong { display: block; font-size: .92rem; margin-bottom: .25rem; }
+    .system-node p { font-size: .86rem; margin-bottom: 0; }
+    .evidence { border-left: 3px solid var(--primary); padding: 1rem 1.2rem; background: rgba(var(--primary-rgb), .06); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 1.1rem 0; }
+    .evidence p { margin-bottom: 0; margin-top: .25rem; }
+    .outcome { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.5rem; margin-top: 1.25rem; }
+    .notice { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--outline); padding-top: 1rem; margin-top: 1.75rem; }
+    @media (max-width: 760px) { .system-flow { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -54,7 +56,7 @@
       <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
       <ul class="nav-links">
         <li><a href="./index.html">Case studies</a></li>
-        <li><a href="../index.html#tooling">Clean-room tools</a></li>
+        <li><a href="../index.html#tooling">Interactive tools</a></li>
         <li><a href="../index.html#resume">Experience</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
         <li><button class="theme-toggle" aria-label="Toggle light/dark theme">Dark</button></li>
@@ -64,7 +66,8 @@
 
   <main>
     <section class="case-hero">
-      <div class="case-shell fade-in">
+      <div class="case-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a> / <a href="./index.html">Case studies</a> / <span>Timeout &amp; state-drift triage</span></nav>
         <p class="case-kicker">Case study 03 · Production troubleshooting &amp; incident prevention</p>
         <h1>Mitigating ambiguous timeout states &amp; state drift across multi-hop booking chains.</h1>
         <p class="case-lead">A sanitized account of how I diagnosed conflicting connection states and intermittent 502 / SSL gateway timeouts across layered booking systems—cutting circular vendor escalations into single-ticket reproduction packages and adding UI + SOP guardrails against duplicate bookings.</p>
