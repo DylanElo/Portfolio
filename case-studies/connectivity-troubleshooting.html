@@ -3,21 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A sanitized case study by Dylan Elo covering hotel connectivity troubleshooting, booking-flow analysis, technical escalation, and cross-functional incident coordination.">
-  <title>Connectivity Troubleshooting | Dylan Elo</title>
+  <meta name="description" content="A sanitized case study by Dylan Elo covering multi-hop booking timeout governance, ambiguous pending states, correlation-ID escalations, and duplicate-reservation prevention.">
+  <meta property="og:title" content="Timeout & State-Drift Troubleshooting | Dylan Elo">
+  <meta property="og:description" content="Mitigating ambiguous 502/SSL timeout states in multi-hop hotel booking flows through log correlation, UI flags, and non-retry SOP guardrails.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../og-image.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <title>Timeout & State-Drift Troubleshooting | Dylan Elo</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark-theme');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="../src/style.css">
   <style>
     .case-hero { padding: 8.5rem 0 4rem; }
     .case-shell { width: min(900px, 92%); margin: 0 auto; }
     .case-kicker { color: var(--primary); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; font-size: .78rem; margin-bottom: .85rem; }
-    .case-hero h1 { font-size: clamp(2.35rem, 5vw, 4.4rem); line-height: 1.02; letter-spacing: -.055em; margin-bottom: 1.25rem; }
-    .case-lead { max-width: 760px; color: var(--muted); font-size: 1.15rem; }
+    .case-hero h1 { font-size: clamp(2.25rem, 4.8vw, 3.8rem); line-height: 1.04; letter-spacing: -.05em; margin-bottom: 1.25rem; }
+    .case-lead { max-width: 760px; color: var(--muted); font-size: 1.12rem; }
     .case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 2rem; }
     .case-meta .stat { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 1rem; }
     .case-meta .label { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; }
     .case-meta .value { margin-top: .3rem; font-weight: 700; }
     .case-section { padding: 4rem 0; border-top: 1px solid var(--outline); }
-    .case-section h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -.035em; margin-bottom: 1rem; }
+    .case-section h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.035em; margin-bottom: 1rem; }
     .case-section p { color: var(--muted); margin-bottom: 1rem; }
     .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
     .case-card { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.35rem; }
@@ -38,8 +51,10 @@
   <header>
     <div class="container nav">
       <a href="../index.html" class="logo">Dylan<span>.</span></a>
+      <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
       <ul class="nav-links">
-        <li><a href="../index.html#projects">Case studies</a></li>
+        <li><a href="./index.html">Case studies</a></li>
+        <li><a href="../index.html#tooling">Clean-room tools</a></li>
         <li><a href="../index.html#resume">Experience</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
         <li><button class="theme-toggle" aria-label="Toggle light/dark theme">Dark</button></li>
@@ -50,14 +65,14 @@
   <main>
     <section class="case-hero">
       <div class="case-shell fade-in">
-        <p class="case-kicker">Case study · Production troubleshooting</p>
-        <h1>Diagnosing a booking connection when every stakeholder saw a different truth.</h1>
-        <p class="case-lead">A sanitized account of how I investigated inconsistent integration behaviour, separated system responsibilities, gathered reproducible evidence, and kept hotel, platform, and technical teams aligned.</p>
+        <p class="case-kicker">Case study 03 · Production troubleshooting &amp; incident prevention</p>
+        <h1>Mitigating ambiguous timeout states &amp; state drift across multi-hop booking chains.</h1>
+        <p class="case-lead">A sanitized account of how I diagnosed conflicting connection states and intermittent 502 / SSL gateway timeouts across layered booking systems—cutting circular vendor escalations into single-ticket reproduction packages and adding UI + SOP guardrails against duplicate bookings.</p>
         <div class="case-meta">
           <div class="stat"><div class="label">Role</div><div class="value">Technical coordinator</div></div>
-          <div class="stat"><div class="label">Domain</div><div class="value">Hotel connectivity</div></div>
-          <div class="stat"><div class="label">Core work</div><div class="value">Reproduction · Evidence · Escalation</div></div>
-          <div class="stat"><div class="label">Environment</div><div class="value">Multi-vendor integration</div></div>
+          <div class="stat"><div class="label">Failure modes</div><div class="value">502 / SSL timeouts · State drift</div></div>
+          <div class="stat"><div class="label">Guardrails</div><div class="value">Non-retry SOP · UI flags</div></div>
+          <div class="stat"><div class="label">Impact</div><div class="value">Single-ticket escalations</div></div>
         </div>
       </div>
     </section>
@@ -65,13 +80,13 @@
     <section class="case-section">
       <div class="case-shell fade-in">
         <p class="section-header">The challenge</p>
-        <h2>The connection appeared disabled to one party, yet searches and bookings still worked.</h2>
-        <p>The hotel and external platform did not share the same understanding of the connection state. Earlier testing suggested that the route had been disabled, but later searches returned rooms and new reservations could again be created.</p>
-        <p>The issue could not be reduced to “the interface works” or “the interface is broken.” A booking passed through several independent systems, and each stakeholder controlled only part of that chain.</p>
+        <h2>In a 5-hop booking flow, an upstream timeout does not mean the booking failed downstream.</h2>
+        <p>Two recurring failure patterns created high operational risk across live hotel integrations: state drift (where a property believed an interface was disabled even though searches and bookings still routed) and asynchronous 502 / <code>ServerTooBusy</code> / SSL timeouts during reservation commit.</p>
+        <p>When a reservation timed out mid-flight, the local ERP often left the line in an ambiguous pending status while the downstream CRS or hotel PMS had already confirmed the room. Blindly retrying the booking risked double reservations and supplier cancellation penalties.</p>
         <div class="case-grid">
-          <div class="case-card"><h3>Conflicting observations</h3><p>Historical behaviour, current search results, and the hotel’s understanding did not align.</p></div>
-          <div class="case-card"><h3>Layered ownership</h3><p>The booking platform, external adaptor, channel manager, and hotel PMS had separate responsibilities.</p></div>
-          <div class="case-card"><h3>Operational urgency</h3><p>Live availability created commercial risk while the receiving and processing path remained uncertain.</p></div>
+          <div class="case-card"><h3>Ambiguous failure states</h3><p>A 502 gateway timeout at the adaptor layer did not prove the downstream PMS failed to persist the reservation.</p></div>
+          <div class="case-card"><h3>Layered ownership</h3><p>Booking engine, external adaptor, CRS/channel manager, hotel interface, and PMS each held partial logs.</p></div>
+          <div class="case-card"><h3>Duplicate booking risk</h3><p>Without clear UI flags or retry guardrails, operations staff could accidentally trigger duplicate bookings on retry.</p></div>
         </div>
       </div>
     </section>
@@ -79,70 +94,45 @@
     <section class="case-section">
       <div class="case-shell fade-in">
         <p class="section-header">System model</p>
-        <h2>I mapped the flow before assigning blame.</h2>
+        <h2>Mapping ownership boundaries before escalating.</h2>
         <div class="system-flow" aria-label="Hotel booking integration flow">
-          <div class="system-node"><span>01</span><strong>Internal booking platform</strong><p>Searches, prices, and creates the reservation request.</p></div>
-          <div class="system-node"><span>02</span><strong>External connection adaptor</strong><p>Transforms and transmits the request to the provider.</p></div>
-          <div class="system-node"><span>03</span><strong>Channel or CRS layer</strong><p>Controls distributed inventory and booking messages.</p></div>
-          <div class="system-node"><span>04</span><strong>Hotel-side interface</strong><p>Routes the message toward the property environment.</p></div>
-          <div class="system-node"><span>05</span><strong>PMS / hotel operations</strong><p>Receives and processes the reservation operationally.</p></div>
+          <div class="system-node"><span>01</span><strong>Internal booking engine</strong><p>Prices inventory and holds local booking state (confirmed vs pending).</p></div>
+          <div class="system-node"><span>02</span><strong>External connection adaptor</strong><p>Translates requests; surfaces 502 / SSL or queue timeouts.</p></div>
+          <div class="system-node"><span>03</span><strong>Channel manager / CRS</strong><p>Routes distributed inventory and booking confirmation messages.</p></div>
+          <div class="system-node"><span>04</span><strong>Hotel-side interface</strong><p>Bridges external messages into the property infrastructure.</p></div>
+          <div class="system-node"><span>05</span><strong>PMS / hotel operations</strong><p>Holds final reservation truth and cancellation liability.</p></div>
         </div>
-        <p style="margin-top:1.25rem">This model prevented a common troubleshooting error: treating the hotel PMS as if it were the direct endpoint of the internal booking platform.</p>
+        <p style="margin-top:1.25rem">Separating these five layers eliminated a common troubleshooting mistake: assuming a timeout or status mismatch at Hop 02 meant Hop 05 never received the booking.</p>
       </div>
     </section>
 
     <section class="case-section">
       <div class="case-shell fade-in">
-        <p class="section-header">My approach</p>
-        <h2>I converted an ambiguous operational complaint into a structured technical case.</h2>
+        <p class="section-header">Investigation &amp; escalation package</p>
+        <h2>Turning multi-day back-and-forth threads into single-ticket escalations.</h2>
+        <div class="evidence"><strong>Correlation &amp; reproduction context</strong><p>Exact property reference, stay dates, occupancy split, timestamp (UTC &amp; local), and local booking state.</p></div>
+        <div class="evidence"><strong>Queue &amp; payload trace</strong><p>Outbound XML/API correlation ID, HTTP/SOAP status (e.g., 502 / ServerTooBusy / SSL handshake reset), and whether a downstream confirmation reference returned asynchronously.</p></div>
+        <div class="evidence"><strong>Boundary-specific questions</strong><p>Targeted verification asks for each vendor owner: confirm adaptor queue state, confirm CRS receipt timestamp, and verify downstream PMS record before any state override.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-shell fade-in">
+        <p class="section-header">Preventive guardrails</p>
+        <h2>Pairing log escalations with UI visibility and a non-retry SOP.</h2>
         <div class="case-grid">
           <div class="case-card">
-            <h3>Reproduce</h3>
-            <ul>
-              <li>Search controlled dates and room combinations</li>
-              <li>Create a traceable test reservation</li>
-              <li>Record expected and actual behaviour at each step</li>
-            </ul>
+            <h3>Product-level connectivity flags</h3>
+            <p>Embedded explicit external-connectivity markers in product notes so agents immediately recognized automated channel-linked items versus manual-confirmation products.</p>
           </div>
           <div class="case-card">
-            <h3>Compare</h3>
-            <ul>
-              <li>Contrast current behaviour with earlier test results</li>
-              <li>Separate availability, booking creation, delivery, and PMS receipt</li>
-              <li>Identify which conclusions were proven and which were assumptions</li>
-            </ul>
+            <h3>Dispatch template indicators</h3>
+            <p>Surfaced connected-channel status directly on operational dispatch views so support teams would not manually re-send bookings already queued electronically.</p>
           </div>
           <div class="case-card">
-            <h3>Escalate</h3>
-            <ul>
-              <li>Provide reservation references and timestamps</li>
-              <li>Share the relevant outbound booking message where available</li>
-              <li>Ask each technical owner to verify its segment of the chain</li>
-            </ul>
+            <h3>Non-retry verification SOP</h3>
+            <p>Replaced ad-hoc retries with a mandatory check: inspect adaptor queue &amp; confirm downstream PMS status before re-submitting any timed-out booking.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="case-shell fade-in">
-        <p class="section-header">Evidence package</p>
-        <h2>The escalation was designed to reduce another round of vague questions.</h2>
-        <div class="evidence"><strong>Reproduction context</strong><p>Property, test date, occupancy, room or service-line reference, and the exact action performed.</p></div>
-        <div class="evidence"><strong>Behavioural evidence</strong><p>Search result, price response, reservation identifier, cancellation state, and screenshots where useful.</p></div>
-        <div class="evidence"><strong>Technical evidence</strong><p>Relevant outbound reservation request, timestamps, interface references, and the distinction between adaptor, provider, and PMS responsibilities.</p></div>
-        <div class="evidence"><strong>Decision request</strong><p>A precise question for each owner: confirm whether the connection is enabled, where the message was accepted, and what the hotel should verify downstream.</p></div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="case-shell fade-in">
-        <p class="section-header">Communication control</p>
-        <h2>I kept technical uncertainty from becoming stakeholder confusion.</h2>
-        <div class="case-grid">
-          <div class="case-card"><h3>With the hotel</h3><p>Explained what had been proven on our side without claiming visibility into systems we did not control.</p></div>
-          <div class="case-card"><h3>With platform support</h3><p>Shared a reproducible case and requested confirmation of adaptor and provider behaviour.</p></div>
-          <div class="case-card"><h3>With internal teams</h3><p>Separated confirmed functionality from open risk so commercial teams did not overinterpret a successful search.</p></div>
         </div>
       </div>
     </section>
@@ -150,26 +140,28 @@
     <section class="case-section">
       <div class="case-shell fade-in">
         <p class="section-header">Outcome</p>
-        <h2>The investigation established a reliable shared picture of the booking path.</h2>
+        <h2>Faster root-cause resolution and safer daily operations.</h2>
         <div class="outcome">
           <ul class="about-list">
-            <li>Confirmed that current search and reservation creation were functioning</li>
-            <li>Clarified that the external adaptor communicated with the provider rather than directly with the hotel PMS</li>
-            <li>Produced evidence the hotel could use with its own provider or PMS contact</li>
-            <li>Reduced circular escalation by assigning verification to the correct system owners</li>
-            <li>Documented the difference between technical connectivity and confirmed hotel-side processing</li>
+            <li>Separated adaptor, channel-manager, and PMS responsibilities so each vendor received actionable proof on the first escalation</li>
+            <li>Cut circular multi-day vendor email threads down to structured single-ticket reproduction packages</li>
+            <li>Protected against duplicate reservations and cancellation penalties during upstream 502/SSL timeouts</li>
+            <li>Embedded persistent UI flags and operational SOPs so teams could handle ambiguous states safely</li>
           </ul>
         </div>
-        <p class="notice">Confidentiality note: hotel names, reservation identifiers, payload content, provider names, screenshots, and internal support correspondence have been removed or generalized.</p>
-        <div class="btn-row" style="margin-top:1.5rem">
-          <a href="../index.html#projects" class="btn btn-primary">Back to case studies</a>
-          <a href="mailto:dylanelo18@gmail.com" class="btn btn-ghost">Discuss my experience</a>
+        <p class="notice">Confidentiality note: property names, vendor names, payload contents, correlation IDs, and internal correspondence have been removed or generalized.</p>
+        <div class="case-nav-footer">
+          <div class="btn-row">
+            <a href="./per-person-xml-pricing.html" class="btn btn-ghost">← Previous: Per-Person OTA XML</a>
+            <a href="./multi-property-rollout.html" class="btn btn-primary">Next: Multi-Property Rollout →</a>
+          </div>
+          <a href="../tools/bulk-runner.html" class="btn btn-ghost">Explore Bulk Runner Sandbox</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer><div class="container"><p>&copy; 2026 Dylan Elo — implementation, integrations, and systems that work.</p></div></footer>
+  <footer><div class="container"><p>&copy; 2026 Dylan Elo — Technical Implementation &amp; Integrations Engineer.</p></div></footer>
   <script type="module" src="../src/main.js"></script>
 </body>
 </html>

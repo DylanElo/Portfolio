@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clean-room interactive sandbox demonstrating unstructured ERP remark parsing, non-FIT noise filtering, and statistical confidence tiers on synthetic transport rows.">
+  <meta property="og:title" content="Unstructured Remarks Parser & Confidence Scorer | Dylan Elo">
+  <meta property="og:description" content="Interactive clean-room tool showing how unstructured consultant remarks become a confidence-scored transport catalog.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../og-image.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <title>Remarks Parser &amp; Confidence Scorer | Dylan Elo</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark-theme');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../src/style.css">
+  <style>
+    .tool-hero { padding: 8.5rem 0 2.75rem; }
+    .tool-shell { width: min(1140px, 92%); margin: 0 auto; }
+    .tool-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.04em; margin-bottom: 1rem; }
+    .tool-lead { max-width: 780px; color: var(--muted); font-size: 1.05rem; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .85rem; margin: 1.75rem 0; }
+    .kpi-card { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 1rem 1.15rem; box-shadow: var(--shadow); }
+    .kpi-card .label { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+    .kpi-card .val { font-size: 1.35rem; font-weight: 800; margin-top: .25rem; letter-spacing: -.02em; }
+    .tool-panel { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow); margin-bottom: 1.5rem; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.15rem; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .filter-group .btn { padding: .48rem .85rem; font-size: .82rem; }
+    .checkbox-label { display: inline-flex; align-items: center; gap: .5rem; font-size: .88rem; color: var(--muted); cursor: pointer; font-weight: 500; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .data-table th, .data-table td { border-bottom: 1px solid var(--outline); padding: .75rem .65rem; text-align: left; vertical-align: top; }
+    .data-table th { font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--panel-raised); }
+    .table-wrap { overflow-x: auto; }
+    .form-grid { display: grid; grid-template-columns: 180px 220px 1fr auto; gap: .75rem; align-items: end; }
+    .field label { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); margin-bottom: .3rem; }
+    .field input { width: 100%; padding: .6rem .75rem; border-radius: var(--radius-md); border: 1px solid var(--outline-strong); background: var(--bg); color: var(--text); font-family: var(--font-main); font-size: .88rem; }
+    @media (max-width: 860px) { .form-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="../index.html" class="logo">Dylan<span>.</span></a>
+      <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="../case-studies/index.html">Case studies</a></li>
+        <li><a href="../index.html#tooling">Clean-room tools</a></li>
+        <li><a href="../index.html#resume">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><button class="theme-toggle" aria-label="Toggle light/dark theme">Dark</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero">
+      <div class="tool-shell fade-in">
+        <p class="eyebrow">Clean-room sandbox 01 · Operational data scoping</p>
+        <h1>Unstructured ERP Remarks Parser &amp; Confidence Scorer</h1>
+        <p class="tool-lead">When an upstream partner requires a structured transport catalog with journey types and departure windows that legacy ERP tables do not store natively, free-text consultant remarks can bridge the gap—if non-FIT noise is filtered out and every extracted value carries an explicit confidence tier. All rows below are 100% synthetic.</p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card"><div class="label">Total synthetic rows</div><div class="val" id="kpi-total">0</div></div>
+          <div class="kpi-card"><div class="label">FIT catalog candidates</div><div class="val" id="kpi-fit">0</div></div>
+          <div class="kpi-card"><div class="label">High-confidence (≥85%)</div><div class="val" id="kpi-high">0</div></div>
+          <div class="kpi-card"><div class="label">Filtered group / ops noise</div><div class="val" id="kpi-noise">0</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0;">
+      <div class="tool-shell">
+        <div class="tool-panel fade-in">
+          <h2 style="font-size:1.15rem;margin-bottom:.75rem;">Test custom synthetic remark</h2>
+          <form id="add-remark-form" class="form-grid">
+            <div class="field">
+              <label for="input-code">Service code</label>
+              <input id="input-code" type="text" value="TYO-NGO-RL08" placeholder="e.g. TYO-NGO-RL08">
+            </div>
+            <div class="field">
+              <label for="input-route">Synthetic route</label>
+              <input id="input-route" type="text" value="Tokyo -> Nagoya" placeholder="Origin -> Destination">
+            </div>
+            <div class="field">
+              <label for="input-remark">Unstructured remark text</label>
+              <input id="input-remark" type="text" placeholder="Try: 'FIT rail dep 09:40' or '[OPS INTERNAL] GROUP BLOCK 20 PAX'">
+            </div>
+            <button type="submit" class="btn btn-primary">Parse row</button>
+          </form>
+        </div>
+
+        <div class="tool-panel fade-in">
+          <div class="toolbar">
+            <div class="filter-group" role="group" aria-label="Filter parsed rows by confidence tier">
+              <button type="button" class="btn btn-primary" data-tier-filter="ALL">All</button>
+              <button type="button" class="btn btn-ghost" data-tier-filter="High">High</button>
+              <button type="button" class="btn btn-ghost" data-tier-filter="Medium">Medium</button>
+              <button type="button" class="btn btn-ghost" data-tier-filter="Needs Review">Needs Review</button>
+              <button type="button" class="btn btn-ghost" data-tier-filter="Excluded Noise">Excluded Noise</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <label class="checkbox-label">
+                <input type="checkbox" id="toggle-hide-noise" checked>
+                Hide non-FIT group/ops noise
+              </label>
+              <button type="button" id="btn-reset-rows" class="btn btn-ghost" style="padding:.45rem .8rem;font-size:.82rem;">Reset sample</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Service &amp; Route</th>
+                  <th>Journey Type</th>
+                  <th>Extracted Window</th>
+                  <th>Confidence</th>
+                  <th>Tier</th>
+                  <th>Source Remark</th>
+                </tr>
+              </thead>
+              <tbody id="parser-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tool-panel fade-in">
+          <div class="toolbar">
+            <div>
+              <h2 style="font-size:1.15rem;">Structured Catalog Export (Noise-Filtered JSON)</h2>
+              <p style="font-size:.86rem;color:var(--muted);">Ready for partner scoping sign-off or downstream CSV/JSON ingestion.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-copy-json" class="btn btn-secondary">Copy clean catalog JSON</button>
+              <button type="button" id="btn-download-csv" class="btn btn-primary">Download CSV</button>
+            </div>
+          </div>
+          <pre id="export-preview" class="code-block" style="max-height:280px;overflow:auto;"></pre>
+        </div>
+
+        <div class="case-nav-footer">
+          <div class="btn-row">
+            <a href="../index.html#tooling" class="btn btn-ghost">← Back to portfolio</a>
+            <a href="./bulk-runner.html" class="btn btn-primary">Next tool: Guarded Bulk Runner Sandbox →</a>
+          </div>
+          <a href="../case-studies/index.html" class="btn btn-ghost">Read implementation case studies</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><p>&copy; 2026 Dylan Elo — Clean-room synthetic demo (zero proprietary data or internal code).</p></div></footer>
+  <script type="module" src="../src/main.js"></script>
+  <script type="module" src="../src/remarks-parser.js"></script>
+</body>
+</html>

@@ -25,6 +25,8 @@
 }
 
 /* ─── Dark theme ─────────────────────────────────────────────────────────── */
+html.dark-theme,
+html.dark-theme body,
 body.dark-theme {
   --bg:            #0c0c0c;
   --panel:         #161616;
@@ -212,6 +214,7 @@ header {
   background-size: 28px 28px;
   pointer-events: none;
 }
+html.dark-theme .hero::before,
 body.dark-theme .hero::before {
   background-image: radial-gradient(circle, rgba(255,255,255,0.035) 1px, transparent 1px);
 }
@@ -754,3 +757,59 @@ footer {
   .nav-container { height: auto; padding: 1rem 0; }
   .glass-panel { position: sticky; }
 }
+
+/* ─── Clean-room tooling & technical case study helpers ──────────────────── */
+.code-block {
+  background: var(--panel-raised);
+  border: 1px solid var(--outline-strong);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  color: var(--text);
+  white-space: pre;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.status-pill.ok {
+  background: rgba(5, 150, 105, 0.12);
+  color: var(--secondary);
+  border: 1px solid rgba(5, 150, 105, 0.28);
+}
+.status-pill.warn {
+  background: rgba(217, 119, 6, 0.12);
+  color: #d97706;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+}
+.status-pill.danger {
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.28);
+}
+html.dark-theme .status-pill.warn { color: #fbbf24; }
+html.dark-theme .status-pill.danger { color: #f87171; }
+
+.case-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--outline);
+}
+

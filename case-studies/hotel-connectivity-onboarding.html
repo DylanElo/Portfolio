@@ -4,20 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A sanitized case study by Dylan Elo covering end-to-end hotel connectivity onboarding, systems mapping, UAT, cross-functional coordination, and go-live validation.">
+  <meta property="og:title" content="Hotel Connectivity Onboarding | Dylan Elo">
+  <meta property="og:description" content="Consolidating ~35 published hotel room/plan combinations into 6 sellable internal room concepts with full search-to-cancellation UAT.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../og-image.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <title>Hotel Connectivity Onboarding | Dylan Elo</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark-theme');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="../src/style.css">
   <style>
     .case-hero { padding: 8.5rem 0 4rem; }
     .case-shell { width: min(900px, 92%); margin: 0 auto; }
     .case-kicker { color: var(--primary); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; font-size: .78rem; margin-bottom: .85rem; }
-    .case-hero h1 { font-size: clamp(2.35rem, 5vw, 4.4rem); line-height: 1.02; letter-spacing: -.055em; margin-bottom: 1.25rem; }
-    .case-lead { max-width: 760px; color: var(--muted); font-size: 1.15rem; }
+    .case-hero h1 { font-size: clamp(2.25rem, 4.8vw, 3.8rem); line-height: 1.04; letter-spacing: -.05em; margin-bottom: 1.25rem; }
+    .case-lead { max-width: 760px; color: var(--muted); font-size: 1.12rem; }
     .case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 2rem; }
     .case-meta .stat { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 1rem; }
     .case-meta .label { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; }
     .case-meta .value { margin-top: .3rem; font-weight: 700; }
     .case-section { padding: 4rem 0; border-top: 1px solid var(--outline); }
-    .case-section h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); letter-spacing: -.035em; margin-bottom: 1rem; }
+    .case-section h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.035em; margin-bottom: 1rem; }
     .case-section p { color: var(--muted); margin-bottom: 1rem; }
     .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
     .case-card { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.35rem; }
@@ -27,7 +40,7 @@
     .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: .65rem; margin-top: 1.5rem; align-items: stretch; }
     .flow-step { position: relative; background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 1rem; min-height: 120px; }
     .flow-step span { display: block; color: var(--primary); font-size: .72rem; font-weight: 800; letter-spacing: .08em; margin-bottom: .45rem; }
-    .flow-step strong { display: block; font-size: .92rem; }
+    .flow-step strong { display: block; font-size: .92rem; margin-bottom: .25rem; }
     .decision { border-left: 3px solid var(--primary); padding: 1.1rem 1.25rem; background: rgba(var(--primary-rgb), .06); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 1.25rem 0; }
     .outcome { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.6rem; margin-top: 1.5rem; }
     .notice { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--outline); padding-top: 1rem; margin-top: 2rem; }
@@ -38,8 +51,10 @@
   <header>
     <div class="container nav">
       <a href="../index.html" class="logo">Dylan<span>.</span></a>
+      <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
       <ul class="nav-links">
-        <li><a href="../index.html#projects">Case studies</a></li>
+        <li><a href="./index.html">Case studies</a></li>
+        <li><a href="../index.html#tooling">Clean-room tools</a></li>
         <li><a href="../index.html#resume">Experience</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
         <li><button class="theme-toggle" aria-label="Toggle light/dark theme">Dark</button></li>
@@ -50,14 +65,14 @@
   <main>
     <section class="case-hero">
       <div class="case-shell fade-in">
-        <p class="case-kicker">Case study · End-to-end implementation</p>
+        <p class="case-kicker">Case study 01 · End-to-end implementation</p>
         <h1>Turning hotel inventory into a reliable live booking flow.</h1>
-        <p class="case-lead">A sanitized account of how I coordinated hotel, commercial, database, and technology stakeholders to translate externally published room and rate-plan data into a tested, saleable configuration.</p>
+        <p class="case-lead">A sanitized account of how I coordinated hotel, commercial, database, and technology stakeholders to consolidate ~35 externally published room and rate-plan combinations into 6 sellable internal room concepts with full UAT validation.</p>
         <div class="case-meta">
           <div class="stat"><div class="label">Role</div><div class="value">Implementation owner</div></div>
-          <div class="stat"><div class="label">Domain</div><div class="value">Hotel connectivity</div></div>
+          <div class="stat"><div class="label">Rationalization</div><div class="value">~35 combos → 6 concepts</div></div>
           <div class="stat"><div class="label">Core work</div><div class="value">Mapping · UAT · Go-live</div></div>
-          <div class="stat"><div class="label">Environment</div><div class="value">Cross-functional, multilingual</div></div>
+          <div class="stat"><div class="label">Environment</div><div class="value">Cross-functional, EN / JP</div></div>
         </div>
       </div>
     </section>
@@ -66,12 +81,12 @@
       <div class="case-shell fade-in">
         <p class="section-header">The challenge</p>
         <h2>The hotel had published inventory, but that did not yet make it commercially usable.</h2>
-        <p>The external platform exposed multiple room and meal-plan combinations using hotel-facing names and identifiers. Internally, those combinations had to be matched to the correct room concepts, service lines, pricing logic, and sales priorities before reservations could be trusted.</p>
-        <p>The risk was not simply a failed connection. A technically available product could still be wrong for the business: duplicated rooms, mismatched meal plans, misleading availability, incorrect prices, or reservations delivered against the wrong product definition.</p>
+        <p>The external distribution platform exposed roughly three dozen room and meal-plan combinations using property-facing names and codes. Internally, those combinations had to be rationalized and mapped to structured room concepts, service lines, pricing rules, and sales priorities before reservations could be trusted.</p>
+        <p>The risk was not simply a failed connection. A technically available product could still be wrong for operations: duplicated room categories, mismatched meal plans, misleading availability, incorrect markups, or reservations delivered against the wrong product definition.</p>
         <div class="case-grid">
-          <div class="case-card"><h3>Operational ambiguity</h3><p>Hotel naming and internal product naming did not align one-to-one.</p></div>
-          <div class="case-card"><h3>Multiple owners</h3><p>Hotel, contracting, product, database, operations, and connectivity teams each owned part of the outcome.</p></div>
-          <div class="case-card"><h3>Production risk</h3><p>A mapping that looked correct in configuration still required end-to-end reservation validation.</p></div>
+          <div class="case-card"><h3>Operational ambiguity</h3><p>Hotel-facing naming and internal ERP room concepts did not align one-to-one.</p></div>
+          <div class="case-card"><h3>Multiple owners</h3><p>Property, contracting, product, database, operations, and connectivity teams each owned part of the outcome.</p></div>
+          <div class="case-card"><h3>Production risk</h3><p>A mapping that looked valid in configuration still required end-to-end reservation and cancellation validation.</p></div>
         </div>
       </div>
     </section>
@@ -84,25 +99,25 @@
           <div class="case-card">
             <h3>Analyse</h3>
             <ul>
-              <li>Review rooms, plans, identifiers, inclusions, and availability</li>
-              <li>Compare partner data with internal product definitions</li>
-              <li>Identify duplicates, gaps, and ambiguous combinations</li>
+              <li>Audited ~35 external room/plan combinations, inclusions, and occupancy constraints</li>
+              <li>Compared partner codes against internal product definitions</li>
+              <li>Flagged duplicates, non-sellable variants, and ambiguous bedding/meal pairs</li>
             </ul>
           </div>
           <div class="case-card">
             <h3>Coordinate</h3>
             <ul>
-              <li>Clarify intended inventory with the hotel</li>
-              <li>Request internal room or service-line changes</li>
-              <li>Align commercial relevance with contracting and product teams</li>
+              <li>Clarified intended inventory and rate restrictions directly with the property</li>
+              <li>Scoped internal room-concept and service-line updates with database teams</li>
+              <li>Aligned commercial priority with contracting and product owners</li>
             </ul>
           </div>
           <div class="case-card">
             <h3>Validate</h3>
             <ul>
-              <li>Configure mappings and business rules</li>
-              <li>Run searches, reservations, modifications where applicable, and cancellations</li>
-              <li>Confirm delivery and launch readiness with all parties</li>
+              <li>Configured external-to-internal room and rate-plan mappings</li>
+              <li>Executed controlled searches, test reservations, modifications, and cancellations</li>
+              <li>Confirmed downstream booking delivery and launch readiness across all teams</li>
             </ul>
           </div>
         </div>
@@ -114,9 +129,9 @@
         <p class="section-header">Implementation flow</p>
         <h2>A controlled path from source data to live distribution.</h2>
         <div class="flow" aria-label="Implementation workflow">
-          <div class="flow-step"><span>01</span><strong>Inventory review</strong><p>Rooms, plans, codes, inclusions, and constraints.</p></div>
-          <div class="flow-step"><span>02</span><strong>Business mapping</strong><p>Match inventory to internal products and sales priorities.</p></div>
-          <div class="flow-step"><span>03</span><strong>Configuration</strong><p>Create or adjust room concepts, service lines, and mappings.</p></div>
+          <div class="flow-step"><span>01</span><strong>Inventory audit</strong><p>Rooms, plans, codes, inclusions, and occupancy rules.</p></div>
+          <div class="flow-step"><span>02</span><strong>Rationalization</strong><p>Consolidate ~35 combinations into 6 sellable concepts.</p></div>
+          <div class="flow-step"><span>03</span><strong>Configuration</strong><p>Create service lines, tax/markup rules, and mappings.</p></div>
           <div class="flow-step"><span>04</span><strong>End-to-end UAT</strong><p>Search, price, reserve, verify delivery, and cancel.</p></div>
           <div class="flow-step"><span>05</span><strong>Go-live control</strong><p>Document status, confirm ownership, and monitor initial flow.</p></div>
         </div>
@@ -127,23 +142,23 @@
       <div class="case-shell fade-in">
         <p class="section-header">Key decisions</p>
         <h2>The difficult work was deciding what should be sold—not merely what could be mapped.</h2>
-        <div class="decision"><strong>Reduce unnecessary complexity.</strong><p>Where several external combinations represented the same internal room concept, I worked toward a smaller, clearer product set rather than reproducing every hotel-facing variation.</p></div>
-        <div class="decision"><strong>Separate availability from correctness.</strong><p>A room appearing in search was treated as one test result, not proof of a complete implementation. Price, occupancy, inclusions, reservation delivery, and cancellation all had to align.</p></div>
-        <div class="decision"><strong>Escalate with evidence.</strong><p>When expected and actual behaviour differed, I documented identifiers, dates, product combinations, screenshots, reservation references, and reproduction steps so technical teams could investigate efficiently.</p></div>
+        <div class="decision"><strong>Reduce unnecessary catalog sprawl.</strong><p>Where several external rate variations represented the same internal room concept, I consolidated ~35 raw combinations down to 6 clean, sellable room concepts rather than exposing duplicate clutter to reservations agents.</p></div>
+        <div class="decision"><strong>Separate availability from correctness.</strong><p>A room appearing in search was treated as an initial signal, never proof of readiness. Pricing, occupancy rules, meal inclusions, booking delivery, and cancellation cleanup all had to match.</p></div>
+        <div class="decision"><strong>Escalate with reproduction packages.</strong><p>When expected and actual behaviour differed, I documented exact identifiers, stay dates, occupancy splits, reservation references, and reproduction steps so technical teams could resolve issues in a single pass.</p></div>
       </div>
     </section>
 
     <section class="case-section">
       <div class="case-shell fade-in">
         <p class="section-header">Testing approach</p>
-        <h2>UAT covered the commercial and technical journey.</h2>
+        <h2>UAT covered the full commercial and technical lifecycle.</h2>
         <div class="case-grid">
-          <div class="case-card"><h3>Search & availability</h3><p>Verified that intended rooms and plans appeared for controlled dates and occupancy combinations.</p></div>
-          <div class="case-card"><h3>Pricing</h3><p>Compared external and internal outputs, including markups, fees, taxes, and known rate behaviour.</p></div>
-          <div class="case-card"><h3>Reservation delivery</h3><p>Confirmed that test bookings generated the expected downstream record and reached the relevant partner flow.</p></div>
-          <div class="case-card"><h3>Cancellation</h3><p>Validated cancellation handling and checked that temporary test inventory was cleaned up correctly.</p></div>
-          <div class="case-card"><h3>Exception handling</h3><p>Logged missing plans, inconsistent availability, mapping gaps, and price discrepancies with reproducible evidence.</p></div>
-          <div class="case-card"><h3>Launch readiness</h3><p>Separated confirmed items, open dependencies, and post-launch monitoring responsibilities.</p></div>
+          <div class="case-card"><h3>Search &amp; availability</h3><p>Verified that intended rooms and plans returned for controlled stay windows and occupancy mixes.</p></div>
+          <div class="case-card"><h3>Pricing parity</h3><p>Compared external channel responses against internal sell rates, markups, and tax calculations.</p></div>
+          <div class="case-card"><h3>Reservation delivery</h3><p>Confirmed that test bookings generated expected downstream records and reached the property flow cleanly.</p></div>
+          <div class="case-card"><h3>Cancellation</h3><p>Validated cancellation propagation and ensured temporary test inventory was released without residual charges.</p></div>
+          <div class="case-card"><h3>Exception logging</h3><p>Captured missing plans, mapping gaps, and rate mismatches with reproducible payloads and screenshots.</p></div>
+          <div class="case-card"><h3>Launch readiness</h3><p>Separated verified live scope, deferred items, and post-launch support ownership.</p></div>
         </div>
       </div>
     </section>
@@ -151,26 +166,29 @@
     <section class="case-section">
       <div class="case-shell fade-in">
         <p class="section-header">Outcome</p>
-        <h2>A configuration that internal teams could sell and partners could support.</h2>
+        <h2>A configuration internal teams could sell and partners could support.</h2>
         <div class="outcome">
           <ul class="about-list">
-            <li>Converted partner-published inventory into a controlled internal product structure</li>
-            <li>Resolved room and plan ambiguity before it became a customer-facing issue</li>
-            <li>Coordinated required changes across technical and commercial stakeholders</li>
-            <li>Completed reservation and cancellation testing before launch approval</li>
-            <li>Created a traceable implementation record for support and future maintenance</li>
+            <li>Consolidated ~35 published room/plan variants into 6 structured internal room concepts</li>
+            <li>Eliminated room and meal-plan ambiguity before customer-facing bookings went live</li>
+            <li>Aligned commercial, database, and external connectivity owners around one UAT checklist</li>
+            <li>Completed end-to-end reservation and cancellation verification prior to launch sign-off</li>
+            <li>Delivered a traceable configuration baseline for support and future property updates</li>
           </ul>
         </div>
-        <p class="notice">Confidentiality note: hotel names, identifiers, commercial terms, screenshots, and internal configuration details have been removed or generalized. This case study describes my working method and responsibilities without disclosing partner-sensitive information.</p>
-        <div class="btn-row" style="margin-top:1.5rem">
-          <a href="../index.html#projects" class="btn btn-primary">Back to case studies</a>
+        <p class="notice">Confidentiality note: property names, partner identifiers, commercial terms, screenshots, and internal system schemas have been removed or generalized.</p>
+        <div class="case-nav-footer">
+          <div class="btn-row">
+            <a href="./index.html" class="btn btn-ghost">All case studies</a>
+            <a href="./per-person-xml-pricing.html" class="btn btn-primary">Next: Per-Person OTA XML Pricing →</a>
+          </div>
           <a href="mailto:dylanelo18@gmail.com" class="btn btn-ghost">Discuss my experience</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer><div class="container"><p>&copy; 2026 Dylan Elo — implementation, integrations, and systems that work.</p></div></footer>
+  <footer><div class="container"><p>&copy; 2026 Dylan Elo — Technical Implementation &amp; Integrations Engineer.</p></div></footer>
   <script type="module" src="../src/main.js"></script>
 </body>
 </html>

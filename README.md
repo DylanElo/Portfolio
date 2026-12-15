@@ -1,127 +1,38 @@
-# Dylan Elo – Portfolio
+# Dylan Elo — Technical Implementation & Integrations Portfolio
 
-> **Technical Support → BI/Analytics Professional**
+**Live Site:** [dylanelo.github.io/Portfolio](https://dylanelo.github.io/Portfolio/)
 
-## 👉 Quick Start
-
-* **Live Portfolio:** [dylanelo.github.io/Portfolio](https://dylanelo.github.io/Portfolio/)
-* **Flagship BI Case Studies:**
-  * [Studio Pierrot Anime Analytics](./projects/studio-pierrot-bi/) – Multi-lens BI dashboard analyzing global momentum, revenue trends, and production quality
-  * [Japan Inbound Travel Intelligence](./projects/inbound-japan-bi/) – Real-time travel demand forecasting with FX, weather, and flight data integration
+Portfolio showcasing **Technical Implementation, XML/API Integrations, Operational Data Scoping, and Production-Safe Workflow Automation** for travel and SaaS platforms—built with Vite, vanilla JavaScript, and modern CSS.
 
 ---
 
-Modern portfolio for my work as a **Software Engineer & BI / Data Analyst**.
+## Confidentiality & Clean-Room Firewall
 
-The repository contains both the source code for this website and **end-to-end Business Intelligence case studies** demonstrating complete BI workflows from requirements to delivery.
-
----
-
-## 🚀 Tech Stack
-
-- **Frontend**
-  - Vite, vanilla JS, modern CSS
-  - Chart.js for interactive charts
-- **Backend / ETL**
-  - Python 3.11
-  - Requests + standard library
-  - SQLite as lightweight warehouse
-- **Business Intelligence**
-  - Dimensional model (star schema) with facts & dimensions
-  - Automated daily ETL workflow via GitHub Actions
-  - Multi-lens dashboards (global fandom, domestic TV, streaming & finance)
+All case studies and interactive browser demos follow a strict two-rule confidentiality firewall:
+1. **No partner, vendor, or internal project attribution** inside case studies or tools (employer history remains strictly high-level on the Experience timeline).
+2. **No proprietary code, DOM selectors, internal schemas, or commercial volumes**—engineering patterns are demonstrated using public **OpenTravel Alliance (OTA) XML** standards and **100% synthetic datasets**.
 
 ---
 
-## 🧩 Repository Structure
+## What's Inside
 
-```text
-.
-├─ .github/workflows/        # CI for build + daily ETL
-├─ docs/                     # BI documentation (stakeholders, strategy, model spec)
-├─ assets/                   # Built dashboard assets (Vite)
-├─ src/                      # Portfolio website styles
-├─ index.html                # Main portfolio page
-├─ project.html              # Projects overview page
-└─ projects/
-   └─ studio-pierrot-bi/     # Flagship BI case study
-```
+### Integration & Implementation Case Studies (`/case-studies/`)
+1. **[Extending Hotel XML Integrations to Per-Person Occupancy & Meal Codes](./case-studies/per-person-xml-pricing.html)** — Isolating multi-room `AgeQualifyingCode` Pre-Book XML failures, aligning meal-plan attributes, and governing bilateral EN/JP vendor UAT sign-off.
+2. **[Mitigating Ambiguous Timeout States & State Drift Across Booking Chains](./case-studies/connectivity-troubleshooting.html)** — Diagnosing 502/SSL gateway timeouts across a 5-hop booking flow, cutting circular escalations to single-ticket log packages, and pairing UI connectivity flags with a non-retry SOP.
+3. **[From Hotel Inventory to Live Booking Flow](./case-studies/hotel-connectivity-onboarding.html)** — Consolidating ~35 hotel-published room/plan combinations into 6 sellable internal room concepts with end-to-end UAT.
+4. **[Standardizing Connectivity Across a Multi-Property Hotel Group](./case-studies/multi-property-rollout.html)** — Governing a 5+ property group rollout with separated external/internal readiness gates.
 
-Key documentation in `docs/`:
-
-* `stakeholder_requirements.md` – who cares about what, and why
-* `strategy_document.md` – project goals, success metrics, constraints
-* `data_model_spec.md` – star schema, facts & dimensions
-* `executive_requirements.md` – C-level dashboard expectations
+### Clean-Room Interactive Sandboxes (`/tools/`)
+1. **[Unstructured ERP Remarks Parser & Confidence Scorer](./tools/remarks-parser.html)** — Deterministic regex/rule pipeline parsing synthetic transport remarks into journey types and departure windows, filtering non-FIT group/ops noise, scoring statistical confidence tiers, and exporting JSON/CSV.
+2. **[Guarded Bulk Rate & Stop-Sell Runner](./tools/bulk-runner.html)** — Clean-room simulator of the **Preview → Diff → Execute → Verify → Guarded Undo** pattern on a mock seasonal rate catalog, including simulated stale-write verification detection and revision-checked rollback.
 
 ---
 
-## 🎬 Flagship Project – Studio Pierrot BI
-
-**Path:** `projects/studio-pierrot-bi/`
-
-**Role:** BI Analyst at Studio Pierrot (simulated scenario, Tokyo, Japan)
-**Business Question:** how can Studio Pierrot compete with MAPPA / ufotable in the streaming era while leveraging its legacy IP?
-
-    * `README.md` (this folder)
-    * `DATA_DICTIONARY.md`
-    * `PHASE3B_DASHBOARD_INSIGHTS.md`
-
-### Running the BI project locally
-
-From the repo root:
+## Local Development & Verification
 
 ```bash
-cd projects/studio-pierrot-bi
-
-# (Optional) create a virtual env first
-# python -m venv .venv && source .venv/bin/activate  # or .venv\Scripts\activate on Windows
-
-pip install -r requirements.txt
-
-# 1. Run ETL to build / refresh the SQLite warehouse
-python etl/extract_mal.py
-python etl/load_warehouse.py
-
-# 2. Export data for the dashboard
-python etl/export_to_dashboard.py
+npm ci
+npm run qa      # Validates HTML structure, CSS braces, Vite entrypoints, and asset references
+npm run dev     # Starts local Vite dev server
+npm run build   # Builds multi-page production bundle to dist/
 ```
-
-Then open in your browser:
-
-* `projects/studio-pierrot-bi/dashboard/index.html`
-
-A GitHub Actions workflow (`.github/workflows/daily_etl.yml`) can also run this ETL and commit updated `data/` and `dashboard/data.js` on a schedule.
-
----
-
-## 🌐 Portfolio Website
-
-The portfolio itself is a small Vite app.
-
-From the repo root:
-
-```bash
-npm install
-npm run dev
-```
-
-Then visit the local URL shown in the terminal (usually `http://localhost:5173`).
-
-Main files:
-
-* `index.html` – landing page (hero, about, projects, resume, contact)
-* `src/style.css` – glassmorphism-inspired UI, dark theme
-* `project.html` – project listing page that links to Studio Pierrot BI and other work
-
----
-
-## 🤝 Feedback
-
-If you're a recruiter, hiring manager, or fellow data practitioner and you'd like more detail on:
-
-* the BI modeling decisions,
-* how the simulated metrics were calibrated,
-* or how this case study could translate to your domain,
-
-feel free to reach out via the **Contact** section on the site or open an issue in this repo.
