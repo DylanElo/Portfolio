@@ -1,65 +1,52 @@
-
 document.addEventListener('DOMContentLoaded', () => {
-    // Add a clear entry point to the first professional case study.
-    const firstCaseStudy = document.querySelector('#projects .project-item');
-    if (firstCaseStudy && !firstCaseStudy.querySelector('[data-case-study-link]')) {
-        const actions = document.createElement('div');
-        actions.className = 'btn-row';
-        actions.style.marginTop = '1.25rem';
-
-        const link = document.createElement('a');
-        link.href = 'case-studies/hotel-connectivity-onboarding.html';
-        link.className = 'btn btn-primary';
-        link.dataset.caseStudyLink = 'hotel-connectivity-onboarding';
-        link.textContent = 'Read full case study';
-
-        actions.appendChild(link);
-        firstCaseStudy.appendChild(actions);
-    }
-
     // Mobile Menu Toggle
     const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
     const links = document.querySelectorAll('.nav-links a');
 
-    if (mobileMenuBtn) {
+    const closeMobileMenu = () => {
+        if (!navLinks || !mobileMenuBtn) return;
+        navLinks.classList.remove('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        const spans = mobileMenuBtn.querySelectorAll('span');
+        if (spans.length === 3) {
+            spans[0].style.transform = 'none';
+            spans[1].style.opacity = '1';
+            spans[2].style.transform = 'none';
+        }
+    };
+
+    if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
         mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+            const isOpen = navLinks.classList.toggle('active');
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
 
-            // Animate hamburger icon
             const spans = mobileMenuBtn.querySelectorAll('span');
-            if (navLinks.classList.contains('active')) {
-                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-                spans[1].style.opacity = '0';
-                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
-            } else {
-                spans[0].style.transform = 'none';
-                spans[1].style.opacity = '1';
-                spans[2].style.transform = 'none';
-            }
-        });
-    }
-
-    // Close mobile menu when clicking a link
-    if (links) {
-        links.forEach(link => {
-            link.addEventListener('click', () => {
-                if (!navLinks || !mobileMenuBtn) return;
-                navLinks.classList.remove('active');
-                const spans = mobileMenuBtn.querySelectorAll('span');
-                if (spans.length === 3) {
+            if (spans.length === 3) {
+                if (isOpen) {
+                    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                    spans[1].style.opacity = '0';
+                    spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+                } else {
                     spans[0].style.transform = 'none';
                     spans[1].style.opacity = '1';
                     spans[2].style.transform = 'none';
                 }
-            });
+            }
+        });
+    }
+
+    if (links) {
+        links.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
         });
     }
 
     // Intersection Observer for Fade-in Animations
     const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        threshold: 0.08,
+        rootMargin: '0px 0px -30px 0px'
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -71,27 +58,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, observerOptions);
 
-    const fadeElements = document.querySelectorAll('.fade-in');
-    fadeElements.forEach(el => observer.observe(el));
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-    // Theme Toggle
+    // Theme Toggle (synced with flash-free <head> initializer)
     const themeToggle = document.querySelector('.theme-toggle');
     if (themeToggle) {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-            document.body.classList.add('dark-theme');
-            themeToggle.textContent = 'Light';
-        }
+        const syncToggleLabel = () => {
+            const isDark = document.documentElement.classList.contains('dark-theme');
+            themeToggle.textContent = isDark ? 'Light' : 'Dark';
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+        };
+
+        syncToggleLabel();
 
         themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('dark-theme');
-            const isDark = document.body.classList.contains('dark-theme');
-            themeToggle.textContent = isDark ? 'Light' : 'Dark';
+            const isDark = document.documentElement.classList.toggle('dark-theme');
+            document.body.classList.toggle('dark-theme', isDark);
             localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            syncToggleLabel();
         });
     }
 
-    // Smooth Scrolling for Anchor Links (only for same-page anchors)
+    // Smooth Scrolling for Same-Page Anchor Links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');

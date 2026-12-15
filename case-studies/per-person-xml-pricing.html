@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sanitized technical case study by Dylan Elo on extending a B2B hotel SOAP/XML integration from room-based pricing to per-person occupancy and meal-code schemas using OTA standards.">
+  <meta property="og:title" content="Per-Person OTA XML Pricing & Vendor UAT | Dylan Elo">
+  <meta property="og:description" content="Isolating multi-room AgeQualifyingCode XML failures, aligning meal-code tags, and governing bilateral EN/JP vendor UAT sign-off.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../og-image.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <title>Per-Person OTA XML Pricing | Dylan Elo</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark-theme');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../src/style.css">
+  <style>
+    .case-hero { padding: 8.5rem 0 4rem; }
+    .case-shell { width: min(900px, 92%); margin: 0 auto; }
+    .case-kicker { color: var(--primary); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; font-size: .78rem; margin-bottom: .85rem; }
+    .case-hero h1 { font-size: clamp(2.25rem, 4.8vw, 3.8rem); line-height: 1.04; letter-spacing: -.05em; margin-bottom: 1.25rem; }
+    .case-lead { max-width: 760px; color: var(--muted); font-size: 1.12rem; }
+    .case-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .case-meta .stat { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-md); padding: 1rem; }
+    .case-meta .label { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; }
+    .case-meta .value { margin-top: .3rem; font-weight: 700; }
+    .case-section { padding: 4rem 0; border-top: 1px solid var(--outline); }
+    .case-section h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.035em; margin-bottom: 1rem; }
+    .case-section p { color: var(--muted); margin-bottom: 1rem; }
+    .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .case-card { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.35rem; }
+    .case-card h3 { margin-bottom: .7rem; font-size: 1.05rem; }
+    .case-card p, .case-card li { color: var(--muted); font-size: .94rem; }
+    .case-card ul { padding-left: 1.1rem; display: grid; gap: .45rem; }
+    .xml-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .xml-box { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.25rem; display: grid; gap: .75rem; }
+    .xml-box header-bar { display: flex; justify-content: space-between; align-items: center; }
+    .matrix { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: .9rem; }
+    .matrix th, .matrix td { border: 1px solid var(--outline); padding: .8rem; text-align: left; }
+    .matrix th { background: var(--panel-raised); }
+    .decision { border-left: 3px solid var(--primary); padding: 1.1rem 1.25rem; background: rgba(var(--primary-rgb), .06); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 1.25rem 0; }
+    .outcome { background: var(--panel); border: 1px solid var(--outline); border-radius: var(--radius-lg); padding: 1.6rem; margin-top: 1.5rem; }
+    .notice { font-size: .84rem; color: var(--muted); border-top: 1px solid var(--outline); padding-top: 1rem; margin-top: 2rem; }
+    @media (max-width: 760px) { .matrix { display: block; overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="../index.html" class="logo">Dylan<span>.</span></a>
+      <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="./index.html">Case studies</a></li>
+        <li><a href="../index.html#tooling">Clean-room tools</a></li>
+        <li><a href="../index.html#resume">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><button class="theme-toggle" aria-label="Toggle light/dark theme">Dark</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <div class="case-shell fade-in">
+        <p class="case-kicker">Case study 02 · Protocol expansion &amp; UAT governance</p>
+        <h1>Extending a B2B hotel SOAP/XML integration to per-person occupancy &amp; meal pricing.</h1>
+        <p class="case-lead">A clean-room technical study based on OpenTravel Alliance (OTA) standards: isolating multi-room Pre-Book XML failures around <code>AgeQualifyingCode</code> guest breakdowns, aligning meal-plan attributes, and bridging English and Japanese engineering teams through bilateral UAT sign-off.</p>
+        <div class="case-meta">
+          <div class="stat"><div class="label">Role</div><div class="value">Integration coordinator</div></div>
+          <div class="stat"><div class="label">Protocol pattern</div><div class="value">SOAP / OTA XML</div></div>
+          <div class="stat"><div class="label">Focus areas</div><div class="value">Occupancy · Meals · Multi-room</div></div>
+          <div class="stat"><div class="label">Governance</div><div class="value">EN / JP bilateral UAT gate</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-shell fade-in">
+        <p class="section-header">The problem</p>
+        <h2>Room-level pricing breaks down in markets priced per guest and per meal tier.</h2>
+        <p>Standard international hotel connectivity often treats a room night as an atomic price unit. In domestic Japanese hospitality workflows, however, rates frequently vary by exact guest counts (adults, children with bedding/meals, infants without bedding) and distinct meal-plan categories (Room Only, Breakfast, Half Board / Kaiseki).</p>
+        <p>When expanding an XML integration to carry per-person occupancy and meal metadata, subtle schema mismatches caused Pre-Book validation errors—especially on multi-room itineraries where guest counts were aggregated at the reservation level rather than scoped per <code>RoomStay</code>.</p>
+        <div class="case-grid">
+          <div class="case-card"><h3>Occupancy granularity</h3><p>Adult, child, and infant counts required explicit <code>AgeQualifyingCode</code> nodes rather than a single room headcount.</p></div>
+          <div class="case-card"><h3>Multi-room edge cases</h3><p>Pre-Book requests combining 2+ rooms with mixed child ages failed schema validation or misallocated guests.</p></div>
+          <div class="case-card"><h3>Cross-border coordination</h3><p>English-speaking platform engineers and Japanese channel-manager engineers needed shared trace evidence to converge.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-shell fade-in">
+        <p class="section-header">Protocol pattern (OTA XML)</p>
+        <h2>Translating room-level payloads into explicit per-person occupancy &amp; meal nodes.</h2>
+        <p>Below is a clean-room illustration using public OpenTravel Alliance (OTA) conventions—comparing a flat room-based <code>GuestCounts</code> block against the occupancy-qualified structure required for per-person and meal-aware pricing.</p>
+
+        <div class="xml-compare">
+          <div class="xml-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Before · Ambiguous Room-Level Payload</strong>
+              <span class="status-pill warn">Fails multi-tier</span>
+            </div>
+            <pre class="code-block">&lt;RoomStay&gt;
+  &lt;RoomRates&gt;
+    &lt;RoomRate RoomTypeCode="STD_TWN"
+              RatePlanCode="RO_BASE"
+              NumberOfUnits="2" /&gt;
+  &lt;/RoomRates&gt;
+  &lt;GuestCounts IsPerRoom="false"&gt;
+    &lt;!-- Aggregated across rooms; no child/infant split --&gt;
+    &lt;GuestCount AgeQualifyingCode="10" Count="5" /&gt;
+  &lt;/GuestCounts&gt;
+&lt;/RoomStay&gt;</pre>
+          </div>
+
+          <div class="xml-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>After · Per-Room Age &amp; Meal Qualification</strong>
+              <span class="status-pill ok">UAT validated</span>
+            </div>
+            <pre class="code-block">&lt;RoomStay&gt;
+  &lt;RoomRates&gt;
+    &lt;RoomRate RoomTypeCode="STD_TWN" RatePlanCode="HB_PP"&gt;
+      &lt;Rates&gt;
+        &lt;Rate UnitMultiplier="1" MealPlanCodes="12" /&gt;
+      &lt;/Rates&gt;
+    &lt;/RoomRate&gt;
+  &lt;/RoomRates&gt;
+  &lt;GuestCounts IsPerRoom="true"&gt;
+    &lt;GuestCount AgeQualifyingCode="10" Count="2" /&gt; &lt;!-- Adult --&gt;
+    &lt;GuestCount AgeQualifyingCode="8" Age="7" Count="1" /&gt; &lt;!-- Child --&gt;
+    &lt;GuestCount AgeQualifyingCode="7" Age="2" Count="1" /&gt; &lt;!-- Infant --&gt;
+  &lt;/GuestCounts&gt;
+  &lt;BasicPropertyInfo HotelCode="SYNTH_014" /&gt;
+&lt;/RoomStay&gt;</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-shell fade-in">
+        <p class="section-header">Debugging &amp; UAT matrix</p>
+        <h2>Isolating Pre-Book regressions before production cutover.</h2>
+        <p>Instead of testing only single-room adult happy paths, I structured a bilateral UAT matrix across both engineering teams and gated production release on matched request/response XML logs.</p>
+        <table class="matrix">
+          <thead>
+            <tr><th>Scenario</th><th>Payload condition verified</th><th>Failure mode caught in UAT</th><th>Release gate</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Single room · 2 Adults</td><td><code>AgeQualifyingCode="10"</code> + base meal tag</td><td>Tax rounding delta on per-person vs per-room quote</td><td><span class="status-pill ok">Signed off</span></td></tr>
+            <tr><td>Multi-room · Mixed ages</td><td>Per-room <code>GuestCounts</code> with child (<code>8</code>) &amp; infant (<code>7</code>)</td><td>Pre-Book rejection when infant count exceeded room-1 rule</td><td><span class="status-pill ok">Fixed &amp; re-tested</span></td></tr>
+            <tr><td>Meal category mapping</td><td>Aligned <code>OtherServiceInformation</code> / meal-plan indicator</td><td>Half-board code falling back to Room-Only label in confirmation</td><td><span class="status-pill ok">Signed off</span></td></tr>
+            <tr><td>Cancellation &amp; re-quote</td><td>Verify reservation ID &amp; total before commit</td><td>Stale quote token on multi-room modification</td><td><span class="status-pill ok">Signed off</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-shell fade-in">
+        <p class="section-header">Bilingual delivery bridge</p>
+        <h2>Why protocol work stalls without shared engineering context.</h2>
+        <div class="decision"><strong>Translate symptoms into exact XML diffs.</strong><p>Rather than forwarding translated error summaries, I paired Japanese vendor log snippets with exact English annotations pointing to the offending XML node, attribute value, and expected schema behavior.</p></div>
+        <div class="decision"><strong>Gate release on bilateral log evidence.</strong><p>Production cutover waited until both the upstream booking engine team and downstream channel-manager team confirmed matching timestamps, correlation IDs, and pricing outputs across all occupancy tiers.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-shell fade-in">
+        <p class="section-header">Outcome</p>
+        <h2>Predictable multi-room pricing without post-launch booking rejections.</h2>
+        <div class="outcome">
+          <ul class="about-list">
+            <li>Isolated and resolved multi-room Pre-Book XML failures around adult/child/infant <code>AgeQualifyingCode</code> combinations</li>
+            <li>Aligned meal-category indicators between upstream booking requests and downstream hospitality records</li>
+            <li>Bridged EN/JP engineering teams with reproducible request/response XML traces rather than ambiguous ticket loops</li>
+            <li>Enforced bilateral UAT log sign-off prior to releasing per-person pricing into live inventory</li>
+          </ul>
+        </div>
+        <p class="notice">Confidentiality note: XML samples above follow public OpenTravel Alliance (OTA) specifications with synthetic property and rate codes. No proprietary schemas, endpoints, or partner payloads are published.</p>
+        <div class="case-nav-footer">
+          <div class="btn-row">
+            <a href="./hotel-connectivity-onboarding.html" class="btn btn-ghost">← Previous: Hotel Onboarding</a>
+            <a href="./connectivity-troubleshooting.html" class="btn btn-primary">Next: Timeout &amp; State-Drift Triage →</a>
+          </div>
+          <a href="../tools/remarks-parser.html" class="btn btn-ghost">Try clean-room tools</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><p>&copy; 2026 Dylan Elo — Technical Implementation &amp; Integrations Engineer.</p></div></footer>
+  <script type="module" src="../src/main.js"></script>
+</body>
+</html>

@@ -3,24 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Professional hospitality technology implementation case studies by Dylan Elo.">
-  <title>Implementation Case Studies | Dylan Elo</title>
+  <meta name="description" content="Sanitized hospitality technology implementation, OTA XML integration, production troubleshooting, and multi-property rollout case studies by Dylan Elo.">
+  <meta property="og:title" content="Integration & Implementation Case Studies | Dylan Elo">
+  <meta property="og:description" content="Four NDA-safe case studies covering hotel onboarding, per-person OTA XML pricing, timeout/state-drift triage, and multi-property rollouts.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../og-image.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <title>Integration & Implementation Case Studies | Dylan Elo</title>
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark-theme');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="../src/style.css">
   <style>
-    .hub-hero{padding:8.5rem 0 4rem}.hub-shell{width:min(960px,92%);margin:0 auto}.hub-hero h1{font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.03;letter-spacing:-.055em;margin-bottom:1.2rem}.hub-lead{max-width:760px;color:var(--muted);font-size:1.1rem}.hub-grid{display:grid;gap:1.25rem;padding:1rem 0 5rem}.hub-card{background:var(--panel);border:1px solid var(--outline);border-radius:var(--radius-lg);padding:1.6rem;box-shadow:var(--shadow)}.hub-card h2{font-size:1.5rem;letter-spacing:-.03em;margin:.65rem 0}.hub-card p{color:var(--muted);margin-bottom:1rem}.hub-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.hub-meta span{font-size:.78rem;font-weight:700;padding:.35rem .65rem;border-radius:999px;background:var(--panel-raised);border:1px solid var(--outline)}
+    .hub-hero{padding:8.5rem 0 3.5rem}
+    .hub-shell{width:min(980px,92%);margin:0 auto}
+    .hub-hero h1{font-size:clamp(2.35rem,5vw,4.2rem);line-height:1.03;letter-spacing:-.055em;margin-bottom:1.15rem}
+    .hub-lead{max-width:760px;color:var(--muted);font-size:1.08rem}
+    .hub-grid{display:grid;gap:1.25rem;padding:1rem 0 4.5rem}
+    .hub-card{background:var(--panel);border:1px solid var(--outline);border-radius:var(--radius-lg);padding:1.65rem;box-shadow:var(--shadow);transition:box-shadow .2s ease,border-color .2s ease}
+    .hub-card:hover{box-shadow:var(--shadow-hover);border-color:var(--outline-strong)}
+    .hub-card h2{font-size:1.45rem;letter-spacing:-.03em;margin:.55rem 0 .65rem}
+    .hub-card p{color:var(--muted);margin-bottom:1.1rem}
+    .hub-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem}
+    .hub-meta span{font-size:.76rem;font-weight:700;padding:.32rem .65rem;border-radius:999px;background:var(--panel-raised);border:1px solid var(--outline)}
+    .hub-meta span.primary-tag{background:rgba(var(--primary-rgb),.08);border-color:rgba(var(--primary-rgb),.22);color:var(--primary)}
+    .hub-tools-banner{background:var(--panel);border:1px solid var(--outline);border-radius:var(--radius-lg);padding:1.75rem;margin-bottom:4.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem;box-shadow:var(--shadow)}
+    .hub-tools-banner h3{font-size:1.2rem;letter-spacing:-.02em;margin-bottom:.35rem}
+    .hub-tools-banner p{color:var(--muted);font-size:.95rem;max-width:600px}
   </style>
 </head>
 <body>
-<header><div class="container nav"><a href="../index.html" class="logo">Dylan<span>.</span></a><ul class="nav-links"><li><a href="../index.html">Home</a></li><li><a href="../index.html#resume">Experience</a></li><li><a href="../index.html#contact">Contact</a></li><li><button class="theme-toggle" aria-label="Toggle light/dark theme">Dark</button></li></ul></div></header>
+<header>
+  <div class="container nav">
+    <a href="../index.html" class="logo">Dylan<span>.</span></a>
+    <button class="mobile-menu-btn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="../index.html#projects">Case studies</a></li>
+      <li><a href="../index.html#tooling">Clean-room tools</a></li>
+      <li><a href="../index.html#resume">Experience</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><button class="theme-toggle" aria-label="Toggle light/dark theme">Dark</button></li>
+    </ul>
+  </div>
+</header>
 <main>
-<section class="hub-hero"><div class="hub-shell fade-in"><p class="eyebrow">Professional case studies</p><h1>Build it. Diagnose it. Scale it.</h1><p class="hub-lead">Three sanitized examples showing how I approach hospitality technology implementation, multi-system troubleshooting, and controlled hotel-group rollouts.</p></div></section>
-<section><div class="hub-shell hub-grid">
-<article class="hub-card fade-in"><div class="hub-meta"><span>End-to-end implementation</span><span>Hotel onboarding</span></div><h2>From hotel inventory to live booking flow</h2><p>How externally published rooms and rate plans were translated into internal products, validated through UAT, and prepared for controlled go-live.</p><a class="btn btn-primary" href="./hotel-connectivity-onboarding.html">Open full case study</a></article>
-<article class="hub-card fade-in"><div class="hub-meta"><span>Production troubleshooting</span><span>Multi-system investigation</span></div><h2>Diagnosing an inconsistent booking connection</h2><p>How conflicting system behaviour was reproduced, separated by ownership boundary, documented with evidence, and escalated effectively.</p><a class="btn btn-primary" href="./connectivity-troubleshooting.html">Open full case study</a></article>
-<article class="hub-card fade-in"><div class="hub-meta"><span>Scaled implementation</span><span>Multi-property rollout</span></div><h2>Standardizing connectivity across a hotel group</h2><p>How a proven connection model was reused while property-specific identifiers, products, blockers, UAT, and launch readiness remained independently controlled.</p><a class="btn btn-primary" href="./multi-property-rollout.html">Open full case study</a></article>
-</div></section>
+  <section class="hub-hero">
+    <div class="hub-shell fade-in">
+      <p class="eyebrow">Integration & implementation case studies</p>
+      <h1>Build it. Extend it. Diagnose it. Scale it.</h1>
+      <p class="hub-lead">Four NDA-safe deep dives showing how I translate commercial hospitality requirements into validated XML/API mappings, isolate multi-hop production failures, and govern cross-border rollouts.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="hub-shell hub-grid">
+      <article class="hub-card fade-in">
+        <div class="hub-meta"><span class="primary-tag">End-to-end implementation</span><span>Hotel onboarding</span><span>~35 combinations → 6 core concepts</span></div>
+        <h2>From hotel inventory to live booking flow</h2>
+        <p>Consolidated ~35 externally published room and meal-plan combinations into 6 sellable internal room concepts, resolved mapping ambiguity across commercial and database teams, and validated search-to-cancellation UAT before cutover.</p>
+        <a class="btn btn-primary" href="./hotel-connectivity-onboarding.html">Open full case study</a>
+      </article>
+
+      <article class="hub-card fade-in">
+        <div class="hub-meta"><span class="primary-tag">Protocol & UAT</span><span>OTA SOAP/XML</span><span>EN · JP vendor bridge</span></div>
+        <h2>Extending hotel XML integrations to per-person occupancy & meal codes</h2>
+        <p>Isolated multi-room Pre-Book XML failures around OpenTravel <code>AgeQualifyingCode</code> (adult/child/infant combinations), aligned meal-plan indicators, and gated production release on bilateral EN/JP vendor UAT log sign-off.</p>
+        <a class="btn btn-primary" href="./per-person-xml-pricing.html">Open full case study</a>
+      </article>
+
+      <article class="hub-card fade-in">
+        <div class="hub-meta"><span class="primary-tag">Production troubleshooting</span><span>Timeout governance</span><span>Single-ticket escalations</span></div>
+        <h2>Diagnosing ambiguous timeouts & state drift across booking chains</h2>
+        <p>Separated booking engine, adaptor, CRS/channel-manager, and PMS boundaries during intermittent 502/SSL timeouts, pairing correlation-ID log packages with UI connectivity flags and a non-retry SOP to prevent duplicate bookings.</p>
+        <a class="btn btn-primary" href="./connectivity-troubleshooting.html">Open full case study</a>
+      </article>
+
+      <article class="hub-card fade-in">
+        <div class="hub-meta"><span class="primary-tag">Scaled implementation</span><span>5+ property rollout</span><span>Readiness governance</span></div>
+        <h2>Standardizing connectivity across a multi-property hotel group</h2>
+        <p>Scaled a proven reference connection across a 5+ property group rollout—reusing structural patterns while keeping property-specific codes, commercial scope, blockers, and go-live sign-off independently controlled.</p>
+        <a class="btn btn-primary" href="./multi-property-rollout.html">Open full case study</a>
+      </article>
+    </div>
+
+    <div class="hub-shell">
+      <div class="hub-tools-banner fade-in">
+        <div>
+          <h3>Want to inspect the engineering patterns hands-on?</h3>
+          <p>Explore two clean-room interactive sandboxes built on 100% synthetic data: an unstructured ERP remarks parser with confidence tiers, and a guarded bulk configuration runner.</p>
+        </div>
+        <div class="btn-row">
+          <a href="../tools/remarks-parser.html" class="btn btn-primary">Remarks Parser Demo</a>
+          <a href="../tools/bulk-runner.html" class="btn btn-ghost">Bulk Runner Sandbox</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="container"><p>&copy; 2026 Dylan Elo — implementation, integrations, and systems that work.</p></div></footer>
+<footer><div class="container"><p>&copy; 2026 Dylan Elo — Technical Implementation &amp; Integrations Engineer.</p></div></footer>
 <script type="module" src="../src/main.js"></script>
 </body>
 </html>
